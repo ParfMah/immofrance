@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mes documents — ImmoFrance</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar__user"><div class="sidebar__avatar" id="sidebar-avatar">?</div><div class="sidebar__username" id="sidebar-name">Mon compte</div><div class="sidebar__role">Espace locataire</div></div>
+      <nav class="sidebar__nav">
+        <div class="sidebar__section"><p class="sidebar__section-title">Mon espace</p><a href="/locataire/dashboard.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Tableau de bord</a><a href="/locataire/profil.html" class="sidebar__link"><span class="sidebar__link__icon">👤</span>Mon profil</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Locations</p><a href="/locataire/reservations.html" class="sidebar__link"><span class="sidebar__link__icon">📅</span>Réservations</a><a href="/locataire/visites.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Visites</a><a href="/locataire/contrats.html" class="sidebar__link"><span class="sidebar__link__icon">📜</span>Contrats</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Dossier</p><a href="/locataire/dossier.html" class="sidebar__link"><span class="sidebar__link__icon">📋</span>Dossier</a><a href="/locataire/documents.html" class="sidebar__link active"><span class="sidebar__link__icon">📁</span>Documents</a><a href="/locataire/paiements.html" class="sidebar__link"><span class="sidebar__link__icon">💳</span>Paiements</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Navigation</p><a href="/logements.html" class="sidebar__link"><span class="sidebar__link__icon">🔍</span>Rechercher</a><button onclick="Auth.logout()" class="sidebar__link" style="width:100%;text-align:left"><span class="sidebar__link__icon">🚪</span>Déconnexion</button></div>
+      </nav>
+    </aside>
+    <div class="dashboard-main">
+      <div class="admin-topbar"><div><h1 class="admin-topbar__title">📁 Mes documents</h1><p class="admin-topbar__subtitle">Gérez vos documents téléchargés</p></div><label class="btn btn--gold" style="cursor:pointer">+ Ajouter<input type="file" multiple style="display:none" onchange="addDocs(this)"></label></div>
+      <div class="upload-zone" style="margin-bottom:24px">
+        <div class="upload-zone__icon">📁</div>
+        <p class="upload-zone__text"><strong>Cliquez ou glissez vos fichiers</strong> ici</p>
+        <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:8px">PDF, JPG, PNG — Max 10 Mo</p>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Fichier</th><th>Type</th><th>Taille</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="docs-tbody">
+            <tr><td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🪪</span><div style="font-weight:600">CNI_recto_verso.pdf</div></div></td><td>Pièce d'identité</td><td>1.2 Mo</td><td>05/06/2025</td><td><div class="flex gap-2"><a href="#" class="action-btn" title="Télécharger">📥</a><button class="action-btn action-btn--danger" onclick="if(confirm('Supprimer ?'))Toast.success('Supprimé')">🗑️</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{Auth.requireLocataire();const u=Auth.getCurrentUser();if(u){const av=document.getElementById('sidebar-avatar');const nm=document.getElementById('sidebar-name');if(av)av.textContent=(u.prenom?.[0]||'')+(u.nom?.[0]||'');if(nm)nm.textContent=(u.prenom||'')+' '+(u.nom||'');}});
+function addDocs(input){Array.from(input.files).forEach(f=>{Toast.success(f.name+' ajouté !');});};
+</script>
+</body></html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Détail du logement — ImmoFrance</title>
+  <meta name="description" id="page-desc" content="Détail du logement avec photos, plan, équipements et informations complètes.">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+
+  <!-- Breadcrumb -->
+  <div style="background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:12px 0">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <div class="breadcrumb__item"><a href="/index.html" class="breadcrumb__link">Accueil</a><span class="breadcrumb__separator">›</span></div>
+        <div class="breadcrumb__item"><a href="/logements.html" class="breadcrumb__link">Logements</a><span class="breadcrumb__separator">›</span></div>
+        <div class="breadcrumb__item"><span class="breadcrumb__current" id="breadcrumb-title">Chargement...</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Property detail -->
+  <div class="property-detail">
+    <div class="container">
+
+      <!-- Loading state -->
+      <div id="detail-loading">
+        <div class="skeleton" style="height:460px;border-radius:var(--radius-xl);margin-bottom:32px"></div>
+        <div style="display:grid;grid-template-columns:1fr 380px;gap:40px">
+          <div>
+            <div class="skeleton" style="height:32px;width:70%;margin-bottom:16px"></div>
+            <div class="skeleton" style="height:16px;width:40%;margin-bottom:32px"></div>
+            <div class="skeleton" style="height:120px;margin-bottom:16px"></div>
+          </div>
+          <div class="skeleton" style="height:400px;border-radius:var(--radius-xl)"></div>
+        </div>
+      </div>
+
+      <!-- Content (injected by JS) -->
+      <div id="detail-content" class="hidden"></div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Galerie photos" aria-modal="true">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" aria-label="Fermer">✕</button>
+      <button class="lightbox__nav lightbox__prev" aria-label="Photo précédente">‹</button>
+      <img class="lightbox__img" src="" alt="Photo du logement">
+      <button class="lightbox__nav lightbox__next" aria-label="Photo suivante">›</button>
+      <div class="lightbox__counter"></div>
+      <div class="lightbox__thumbs"></div>
+    </div>
+  </div>
+
+  <!-- Similar properties -->
+  <section class="section section--bg" id="similar-section" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title">Logements similaires</h2>
+      </div>
+      <div id="similar-container" class="grid grid--properties"></div>
+    </div>
+  </section>
+
+</main>
+<div id="footer-placeholder"></div>
+
+<script src="/js/layout.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/search.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = getQueryParam('id');
+  if (!id) { window.location.href = '/logements.html'; return; }
+
+  // Try to load from API
+  const res = await API.Logements.getById(id);
+  const loading = document.getElementById('detail-loading');
+  const content = document.getElementById('detail-content');
+
+  if (res.success && res.data) {
+    const p = res.data;
+    renderDetail(p);
+    loadSimilar(p.typeBien, p.ville, id);
+  } else {
+    // Demo data
+    renderDetail(getDemoProperty(id));
+  }
+
+  loading.style.display = 'none';
+  content.classList.remove('hidden');
+
+  // Init lightbox
+  Lightbox.init();
+});
+
+function getDemoProperty(id) {
+  return {
+    _id: id,
+    titre: 'T2 moderne avec balcon — Lyon Confluence',
+    typeBien: 'T2',
+    surface: 48,
+    pieces: 2,
+    chambres: 1,
+    sallesBain: 1,
+    loyer: 1050,
+    charges: 120,
+    depotGarantie: 2100,
+    fraisAgence: 310,
+    adresse: '12 Rue de la Confluence',
+    ville: 'Lyon',
+    codePostal: '69002',
+    departement: '69 - Rhône',
+    region: 'Auvergne-Rhône-Alpes',
+    status: 'disponible',
+    dateDisponibilite: null,
+    meuble: true,
+    description: 'Magnifique T2 de 48m² entièrement rénové situé dans le quartier branché de la Confluence à Lyon. Appartement lumineux avec double exposition, parquet bois, cuisine équipée ouverte sur séjour.\n\nLe logement bénéficie d\'une belle hauteur sous plafond, de grands placards et d\'un balcon avec vue sur la Saône. Idéalement situé à 5 minutes à pied du marché de la Confluence et des transports en commun (métro et tramway).',
+    equipements: ['Meublé','Balcon','Cuisine équipée','Lave-linge','Lave-vaisselle','Interphone','Fibre optique','Parquet','Double vitrage'],
+    visitVirtuelleUrl: '#',
+    photos: [
+      {url:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80',alt:'Séjour'},
+      {url:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80',alt:'Cuisine'},
+      {url:'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=800&q=80',alt:'Chambre'},
+      {url:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80',alt:'Salle de bain'},
+      {url:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80',alt:'Balcon'},
+    ],
+    createdAt: new Date().toISOString()
+  };
+}
+
+function renderDetail(p) {
+  const content = document.getElementById('detail-content');
+
+  // Update meta
+  document.getElementById('page-title').textContent = `${p.titre} — ImmoFrance`;
+  document.getElementById('page-desc').content = `${p.typeBien} ${p.surface}m² à ${p.ville}. Loyer ${p.loyer}€/mois.`;
+  document.getElementById('breadcrumb-title').textContent = p.titre;
+
+  const statusBadge = Search.getStatusBadge(p.status, p.dateDisponibilite);
+  const isAvailable = p.status === 'disponible' || p.status === 'bientot';
+
+  content.innerHTML = `
+    <!-- Photo gallery -->
+    <div class="photo-grid animate-on-scroll" style="margin-bottom:40px">
+      ${(p.photos || []).slice(0,5).map((ph, i) => `
+        <div class="photo-grid__item ${i === 0 ? 'photo-grid__main' : ''}" data-lightbox data-src="${ph.url}">
+          <img src="${ph.url}" alt="${ph.alt || p.titre}" loading="${i === 0 ? 'eager' : 'lazy'}">
+          <div class="photo-grid__overlay">
+            ${i === 4 && p.photos.length > 5
+              ? `<div class="photo-grid__more"><div class="photo-grid__more-count">+${p.photos.length - 5}</div><div class="photo-grid__more-label">photos</div></div>`
+              : `<div class="photo-grid__overlay-text">🔍 Agrandir</div>`
+            }
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Detail grid -->
+    <div class="property-detail__grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Header -->
+        <div class="property-detail__header">
+          <div>
+            <div class="property-detail__meta">
+              ${statusBadge}
+              <span class="badge badge--gold">⭐ ImmoFrance Certifié</span>
+              ${p.meuble ? '<span class="badge badge--primary">🛋 Meublé</span>' : ''}
+            </div>
+            <h1 class="property-detail__title">${escapeHtml(p.titre)}</h1>
+            <p style="color:var(--text-muted);font-size:var(--text-sm);margin-top:8px;display:flex;align-items:center;gap:6px">
+              📍 ${escapeHtml(p.adresse)}, ${escapeHtml(p.ville)} ${p.codePostal} — ${escapeHtml(p.departement || '')}
+            </p>
+          </div>
+        </div>
+
+        <!-- Virtual tour button -->
+        ${p.visitVirtuelleUrl ? `
+          <div style="margin-bottom:24px">
+            <a href="${escapeHtml(p.visitVirtuelleUrl)}" target="_blank" class="virtual-tour-badge">
+              <div class="virtual-tour-badge__pulse"></div>
+              🥽 VISITE VIRTUELLE 360°
+            </a>
+          </div>
+        ` : ''}
+
+        <!-- Key info grid -->
+        <div class="property-detail__info-grid animate-on-scroll">
+          <div class="property-info-item">
+            <div class="property-info-item__icon">📐</div>
+            <div class="property-info-item__label">Surface</div>
+            <div class="property-info-item__value">${p.surface} m²</div>
+          </div>
+          <div class="property-info-item">
+            <div class="property-info-item__icon">🚪</div>
+            <div class="property-info-item__label">Pièces</div>
+            <div class="property-info-item__value">${p.pieces || '—'}</div>
+          </div>
+          <div class="property-info-item">
+            <div class="property-info-item__icon">🛏</div>
+            <div class="property-info-item__label">Chambres</div>
+            <div class="property-info-item__value">${p.chambres || '—'}</div>
+          </div>
+          <div class="property-info-item">
+            <div class="property-info-item__icon">🚿</div>
+            <div class="property-info-item__label">Salle(s) de bain</div>
+            <div class="property-info-item__value">${p.sallesBain || 1}</div>
+          </div>
+          <div class="property-info-item">
+            <div class="property-info-item__icon">🏙</div>
+            <div class="property-info-item__label">Ville</div>
+            <div class="property-info-item__value">${escapeHtml(p.ville)}</div>
+          </div>
+          <div class="property-info-item">
+            <div class="property-info-item__icon">🗺</div>
+            <div class="property-info-item__label">Région</div>
+            <div class="property-info-item__value">${escapeHtml(p.region || '—')}</div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="property-description animate-on-scroll">
+          <h2 class="property-description__title">📝 Description</h2>
+          <p class="property-description__text collapsed" id="desc-text">
+            ${escapeHtml(p.description || 'Aucune description disponible.')}
+          </p>
+          <button class="read-more-btn" onclick="this.previousElementSibling.classList.toggle('collapsed');this.textContent=this.previousElementSibling.classList.contains('collapsed')?'▼ Lire la suite':'▲ Réduire'">▼ Lire la suite</button>
+        </div>
+
+        <!-- Amenities -->
+        ${p.equipements?.length ? `
+          <div style="margin:32px 0" class="animate-on-scroll">
+            <h2 class="property-description__title">✨ Équipements</h2>
+            <div class="amenities-grid">
+              ${p.equipements.map(eq => `
+                <div class="amenity-item">
+                  <div class="amenity-item__icon">✓</div>
+                  ${escapeHtml(eq)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Map -->
+        <div style="margin:32px 0 class="animate-on-scroll">
+          <h2 class="property-description__title">📍 Localisation</h2>
+          <div class="map-container" id="property-map">
+            <div class="map-placeholder">
+              <div class="map-placeholder__icon">🗺</div>
+              <p>Carte interactive — ${escapeHtml(p.adresse)}, ${escapeHtml(p.ville)}</p>
+              <p style="font-size:var(--text-xs);color:var(--text-muted)">Chargement de la carte Google Maps...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN — BOOKING CARD -->
+      <div class="property-detail__sticky">
+        <div class="booking-card">
+          <div class="booking-card__header">
+            <div>
+              <div class="booking-card__price-label" style="color:rgba(255,255,255,0.6);font-size:var(--text-xs);margin-bottom:4px">Loyer mensuel</div>
+              <div class="booking-card__price">${formatPrice(p.loyer)}<span style="font-size:var(--text-base);font-weight:400;color:rgba(255,255,255,0.6)">/mois</span></div>
+            </div>
+            <div class="booking-card__fees">
+              <div class="booking-card__fee-row">
+                <span>Charges</span>
+                <span>${p.charges ? formatPrice(p.charges) : 'Non comprises'}</span>
+              </div>
+              <div class="booking-card__fee-row">
+                <span>Dépôt de garantie</span>
+                <strong>${formatPrice(p.depotGarantie || p.loyer * 2)}</strong>
+              </div>
+              <div class="booking-card__fee-row">
+                <span>Frais d'agence</span>
+                <strong>${formatPrice(p.fraisAgence || 310)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-card__body">
+            <div class="booking-card__availability">
+              <div class="availability-dot availability-dot--${p.status === 'disponible' ? 'available' : p.status === 'reserve' ? 'reserved' : 'rented'}"></div>
+              <span style="font-size:var(--text-sm);color:var(--text-secondary)">
+                ${p.status === 'disponible'
+                  ? 'Disponible immédiatement'
+                  : p.status === 'bientot' && p.dateDisponibilite
+                    ? `Disponible à partir du ${formatDate(p.dateDisponibilite)}`
+                    : p.status === 'reserve'
+                      ? 'Réservé — non disponible'
+                      : 'Loué — non disponible'
+                }
+              </span>
+            </div>
+
+            ${isAvailable ? `
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+                <a href="/reserver.html?id=${p._id}" class="btn btn--primary btn--full btn--lg">
+                  📅 Réserver une visite
+                </a>
+                <a href="/louer.html?id=${p._id}" class="btn btn--gold btn--full btn--lg">
+                  📝 Louer ce logement
+                </a>
+              </div>
+            ` : `
+              <div style="margin-bottom:20px">
+                <button class="btn btn--outline btn--full btn--lg" disabled style="opacity:0.5;cursor:not-allowed">
+                  🔒 ${p.status === 'reserve' ? 'Logement réservé' : 'Logement loué'}
+                </button>
+              </div>
+            `}
+
+            <div class="booking-card__features">
+              <div class="booking-card__feature">
+                <span class="booking-card__feature-icon">✓</span>
+                <span>Dossier 100% en ligne</span>
+              </div>
+              <div class="booking-card__feature">
+                <span class="booking-card__feature-icon">✓</span>
+                <span>Contrat électronique certifié</span>
+              </div>
+              <div class="booking-card__feature">
+                <span class="booking-card__feature-icon">✓</span>
+                <span>Paiement sécurisé SSL</span>
+              </div>
+              <div class="booking-card__feature">
+                <span class="booking-card__feature-icon">✓</span>
+                <span>Visite physique possible</span>
+              </div>
+              ${p.visitVirtuelleUrl ? `
+                <div class="booking-card__feature">
+                  <span class="booking-card__feature-icon">✓</span>
+                  <span>Visite virtuelle disponible</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="booking-card__contact">
+              <div style="width:44px;height:44px;border-radius:50%;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">👤</div>
+              <div>
+                <div style="font-size:var(--text-sm);font-weight:700">Agence ImmoFrance</div>
+                <div style="font-size:var(--text-xs);color:var(--text-muted)">Réponse sous 24h ouvrées</div>
+              </div>
+              <a href="/contact.html" class="btn btn--outline btn--sm" style="margin-left:auto">Contact</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acompte info -->
+        <div style="background:var(--accent-bg);border:1px solid rgba(212,175,55,0.3);border-radius:var(--radius-lg);padding:16px;margin-top:16px">
+          <div style="font-size:var(--text-sm);font-weight:700;color:var(--accent-dark);margin-bottom:4px">💡 Acompte de réservation</div>
+          <p style="font-size:var(--text-xs);color:var(--text-secondary);line-height:1.5">
+            Un acompte de <strong>${formatPrice(Math.round((p.depotGarantie || p.loyer * 2) / 2))}</strong> (50% du dépôt de garantie) est requis pour valider votre réservation de visite.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function loadSimilar(type, ville, currentId) {
+  const res = await API.Logements.getAll({ typeBien: type, ville, limit: 3 });
+  const section = document.getElementById('similar-section');
+  const container = document.getElementById('similar-container');
+  if (!section || !container) return;
+
+  const items = (res.data?.items || []).filter(i => i._id !== currentId).slice(0, 3);
+  if (!items.length) return;
+
+  section.style.display = 'block';
+  container.innerHTML = items.map(p => Search.renderPropertyCard(p)).join('');
+}
+</script>
+</body>
+</html>

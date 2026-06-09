@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Logements — ImmoFrance Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+  <div class="admin-sidebar__logo">
+    <div class="nav__logo-icon" style="width:32px;height:32px;font-size:14px">IF</div>
+    <div><div class="admin-sidebar__logo-text">ImmoFrance</div><div class="admin-sidebar__logo-badge">Admin</div></div>
+  </div>
+  <nav class="admin-sidebar__nav">
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Tableau de bord</p>
+      <a href="/admin/dashboard.html" class="admin-nav-link" id="nav-dash"><span class="admin-nav-link__icon">📊</span>Dashboard</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Biens immobiliers</p>
+      <a href="/admin/logements.html" class="admin-nav-link" id="nav-log"><span class="admin-nav-link__icon">🏠</span>Logements</a>
+      <a href="/admin/colocations.html" class="admin-nav-link" id="nav-col"><span class="admin-nav-link__icon">🤝</span>Colocations</a>
+      <a href="/admin/chambres.html" class="admin-nav-link" id="nav-ch"><span class="admin-nav-link__icon">🚪</span>Chambres</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Locataires</p>
+      <a href="/admin/utilisateurs.html" class="admin-nav-link" id="nav-usr"><span class="admin-nav-link__icon">👥</span>Utilisateurs</a>
+      <a href="/admin/dossiers.html" class="admin-nav-link" id="nav-dos"><span class="admin-nav-link__icon">📋</span>Dossiers <span class="admin-nav-link__badge admin-nav-link__badge--warning" id="dossier-badge" style="display:none">0</span></a>
+      <a href="/admin/reservations.html" class="admin-nav-link" id="nav-res"><span class="admin-nav-link__icon">📅</span>Réservations</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Finances</p>
+      <a href="/admin/paiements.html" class="admin-nav-link" id="nav-pay"><span class="admin-nav-link__icon">💳</span>Paiements</a>
+      <a href="/admin/contrats.html" class="admin-nav-link" id="nav-cnt"><span class="admin-nav-link__icon">📜</span>Contrats</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Site public</p>
+      <a href="/index.html" class="admin-nav-link" target="_blank"><span class="admin-nav-link__icon">🌐</span>Voir le site</a>
+    </div>
+  </nav>
+  <div class="admin-sidebar__footer">
+    <div class="admin-sidebar__user">
+      <div class="admin-sidebar__avatar" id="admin-avatar">A</div>
+      <div><div class="admin-sidebar__user-name" id="admin-name">Administrateur</div><div class="admin-sidebar__user-role">Super Admin</div></div>
+    </div>
+    <button onclick="Auth.logout()" class="admin-nav-link" style="width:100%;text-align:left;margin-top:8px">
+      <span class="admin-nav-link__icon">🚪</span>Déconnexion
+    </button>
+  </div>
+</aside>
+    <div class="admin-main">
+      
+<div class="admin-topbar">
+  <div><h1 class="admin-topbar__title">🏠 Gestion des logements</h1><p class="admin-topbar__subtitle">Ajouter, modifier et gérer le statut de vos biens</p></div>
+  <button class="btn btn--gold" onclick="Modal.open('modal-add-logement')">+ Ajouter un logement</button>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-header">
+    <div class="admin-table-search">
+      <div class="admin-search-input"><span class="admin-search-icon">🔍</span><input type="text" class="form-control" placeholder="Rechercher..." data-logements-search></div>
+      <select class="form-control form-select" data-logements-status-filter style="width:auto"><option value="">Tous les statuts</option><option value="disponible">Disponible</option><option value="bientot">Bientôt dispo</option><option value="reserve">Réservé</option><option value="loue">Loué</option><option value="archive">Archivé</option></select>
+    </div>
+    <div class="admin-topbar__actions">
+      <button class="btn btn--outline btn--sm">📥 Exporter</button>
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead><tr><th>Logement</th><th>Ville</th><th>Surface</th><th>Loyer</th><th>Statut</th><th>Ajouté le</th><th>Actions</th></tr></thead>
+      <tbody data-logements-tbody>
+        <tr><td colspan="7" style="text-align:center;padding:48px"><div class="spinner" style="margin:0 auto 12px"></div><p style="color:var(--text-muted)">Chargement...</p></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-pagination"><p class="admin-pagination__info">Chargement...</p><div class="admin-pagination__controls" data-logements-pagination></div></div>
+</div>
+
+<!-- Modal ajout/édition logement -->
+<div class="modal-overlay" id="modal-add-logement">
+  <div class="modal modal--xl">
+    <div class="admin-modal-header">
+      <span class="admin-modal-header__title" data-logement-form-title>Ajouter un logement</span>
+      <button class="admin-modal-header__close" onclick="Modal.close('modal-add-logement')">✕</button>
+    </div>
+    <div style="padding:24px;overflow-y:auto;max-height:70vh">
+      <input type="hidden" data-logement-id>
+      <form id="logement-form">
+        <div class="form-row--2">
+          <div class="form-group"><label class="form-label">Titre <span>*</span></label><input type="text" name="titre" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Type de bien <span>*</span></label><select name="typeBien" class="form-control form-select" required><option>Studio</option><option>T1</option><option>T1 Bis</option><option>T2</option><option>T3</option><option>T4</option></select></div>
+          <div class="form-group"><label class="form-label">Surface (m²)</label><input type="number" name="surface" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Nombre de pièces</label><input type="number" name="pieces" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Chambres</label><input type="number" name="chambres" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Salles de bain</label><input type="number" name="sallesBain" class="form-control" value="1"></div>
+          <div class="form-group"><label class="form-label">Loyer (€/mois) <span>*</span></label><input type="number" name="loyer" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Charges (€/mois)</label><input type="number" name="charges" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Dépôt de garantie (€)</label><input type="number" name="depotGarantie" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Frais d'agence (€)</label><input type="number" name="fraisAgence" class="form-control" value="310" min="270" max="410"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Adresse</label><input type="text" name="adresse" class="form-control"></div>
+        <div class="form-row--3">
+          <div class="form-group"><label class="form-label">Ville <span>*</span></label><input type="text" name="ville" class="form-control" required></div>
+          <div class="form-group"><label class="form-label">Code postal</label><input type="text" name="codePostal" class="form-control"></div>
+          <div class="form-group"><label class="form-label">Département</label><input type="text" name="departement" class="form-control"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Région</label><select name="region" class="form-control form-select"><option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option><option>Provence-Alpes-Côte d'Azur</option><option>Nouvelle-Aquitaine</option><option>Occitanie</option><option>Hauts-de-France</option><option>Grand Est</option><option>Bretagne</option><option>Normandie</option><option>Pays de la Loire</option><option>Centre-Val de Loire</option><option>Bourgogne-Franche-Comté</option><option>Corse</option></select></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea name="description" class="form-control form-textarea" rows="4"></textarea></div>
+        <div class="form-group"><label class="form-label">URL Visite Virtuelle</label><input type="url" name="visitVirtuelleUrl" class="form-control" placeholder="https://..."></div>
+        <div class="form-group"><label class="form-check"><input type="checkbox" name="meuble"><span class="form-check-label">Logement meublé</span></label></div>
+        <div class="form-group">
+          <label class="form-label">Photos (jusqu'à 25)</label>
+          <div class="photo-upload-grid">
+            <label class="photo-upload-add"><div class="photo-upload-add__icon">+</div><div>Ajouter</div><input type="file" accept="image/*" multiple style="display:none"></label>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div style="padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:12px;justify-content:flex-end">
+      <button class="btn btn--outline" onclick="Modal.close('modal-add-logement')">Annuler</button>
+      <button class="btn btn--gold" data-logement-save onclick="AdminLogements.save()">💾 Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal statut -->
+<div class="modal-overlay" id="modal-status">
+  <div class="modal">
+    <div class="admin-modal-header"><span class="admin-modal-header__title">🔄 Modifier le statut</span><button class="admin-modal-header__close" onclick="Modal.close('modal-status')">✕</button></div>
+    <div style="padding:24px">
+      <input type="hidden" data-status-id>
+      <input type="hidden" data-status-current>
+      <p style="color:var(--text-secondary);margin-bottom:20px">Choisissez le nouveau statut du logement :</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="filter-chip" data-status-option="disponible" style="text-align:left;padding:12px 16px;border-radius:8px">✅ Disponible</button>
+        <button class="filter-chip" data-status-option="bientot" style="text-align:left;padding:12px 16px;border-radius:8px">🕐 Disponible à partir du...</button>
+        <button class="filter-chip" data-status-option="reserve" style="text-align:left;padding:12px 16px;border-radius:8px">🔒 Réservé</button>
+        <button class="filter-chip" data-status-option="loue" style="text-align:left;padding:12px 16px;border-radius:8px">🔑 Loué</button>
+        <button class="filter-chip" data-status-option="archive" style="text-align:left;padding:12px 16px;border-radius:8px">📦 Archivé</button>
+      </div>
+      <div data-status-date-wrapper class="hidden" style="margin-top:16px"><div class="form-group"><label class="form-label">Date de disponibilité</label><input type="date" class="form-control" data-status-date></div></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px">
+        <button class="btn btn--outline" onclick="Modal.close('modal-status')">Annuler</button>
+        <button class="btn btn--gold" onclick="AdminLogements.updateStatus()">Appliquer</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded', () => { AdminLogements.init(); });</script>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.requireAdmin();
+  const user = Auth.getCurrentUser();
+  if (user) {
+    const av = document.getElementById('admin-avatar');
+    const nm = document.getElementById('admin-name');
+    if (av) av.textContent = (user.prenom?.[0] || 'A');
+    if (nm) nm.textContent = (user.prenom || '') + ' ' + (user.nom || '');
+  }
+  const link = document.getElementById('nav-log');
+  if (link) link.classList.add('active');
+});
+</script>
+</body>
+</html>

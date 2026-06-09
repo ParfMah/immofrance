@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ImmoFrance</title>
+  <meta name="description" content="Contactez l'équipe ImmoFrance. Réponse sous 24h ouvrées.">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <section class="page-header"><div class="container"><div class="page-header__left"><div class="page-header__tag">✉️ Contact</div><h1 class="page-header__title">Contactez-nous</h1><p class="page-header__subtitle">Notre équipe vous répond sous 24h ouvrées, du lundi au samedi.</p></div></div></section>
+  <section class="section"><div class="container"><div style="display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start">
+    <div>
+      <div class="contact-info">
+        <div class="contact-info-item"><div class="contact-info-item__icon">📞</div><div><div class="contact-info-item__label">Téléphone</div><div class="contact-info-item__value">01 00 00 00 00</div><p style="font-size:var(--text-xs);color:var(--text-muted)">Lun–Sam 9h–19h</p></div></div>
+        <div class="contact-info-item"><div class="contact-info-item__icon">📧</div><div><div class="contact-info-item__label">Email</div><div class="contact-info-item__value">contact@immofrance.fr</div><p style="font-size:var(--text-xs);color:var(--text-muted)">Réponse sous 24h ouvrées</p></div></div>
+        <div class="contact-info-item"><div class="contact-info-item__icon">📍</div><div><div class="contact-info-item__label">Adresse</div><div class="contact-info-item__value">Paris, France</div><p style="font-size:var(--text-xs);color:var(--text-muted)">Siège social</p></div></div>
+        <div class="contact-info-item"><div class="contact-info-item__icon">🕐</div><div><div class="contact-info-item__label">Horaires</div><div class="contact-info-item__value">Lun–Ven : 9h–19h</div><div class="contact-info-item__value">Sam : 10h–17h</div></div></div>
+      </div>
+      <div style="margin-top:32px;background:var(--accent-bg);border-radius:var(--radius-xl);padding:24px;border:1px solid rgba(212,175,55,0.2)">
+        <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:8px">🔒 Vos données protégées</h3>
+        <p style="font-size:var(--text-sm);color:var(--text-secondary)">Toutes les informations transmises via ce formulaire sont traitées conformément au RGPD et à notre politique de confidentialité.</p>
+      </div>
+    </div>
+    <div>
+      <div class="form-section">
+        <div class="form-section__title">📝 Envoyer un message</div>
+        <form id="contact-form" novalidate>
+          <div class="form-row--2">
+            <div class="form-group"><label class="form-label">Prénom <span>*</span></label><input type="text" class="form-control" placeholder="Jean" required></div>
+            <div class="form-group"><label class="form-label">Nom <span>*</span></label><input type="text" class="form-control" placeholder="Dupont" required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email <span>*</span></label><input type="email" class="form-control" placeholder="jean@email.fr" required><div class="form-error" style="display:none"></div></div>
+          <div class="form-group"><label class="form-label">Téléphone</label><input type="tel" class="form-control" placeholder="06 00 00 00 00"></div>
+          <div class="form-group"><label class="form-label">Sujet <span>*</span></label><select class="form-control form-select" required><option value="">Choisir un sujet</option><option>Demande d'information logement</option><option>Question sur mon dossier</option><option>Question sur un paiement</option><option>Problème technique</option><option>Question sur la colocation</option><option>Autre</option></select></div>
+          <div class="form-group"><label class="form-label">Message <span>*</span></label><textarea class="form-control form-textarea" placeholder="Décrivez votre demande..." required style="min-height:140px"></textarea></div>
+          <label class="form-check" style="margin-bottom:20px"><input type="checkbox" required><span class="form-check-label">J'accepte que mes données soient traitées pour répondre à ma demande <span style="color:var(--danger)">*</span></span></label>
+          <button type="submit" class="btn btn--primary btn--full btn--lg">✉️ Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </div></div></section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('[type="submit"]');
+  btn.classList.add('btn--loading'); btn.disabled = true;
+  // Simulate API call
+  await new Promise(r => setTimeout(r, 1200));
+  btn.classList.remove('btn--loading'); btn.disabled = false;
+  Toast.success('Message envoyé ! Nous vous répondrons sous 24h ouvrées.');
+  e.target.reset();
+});
+</script>
+</body></html>

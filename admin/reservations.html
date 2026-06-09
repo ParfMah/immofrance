@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Réservations — ImmoFrance Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+  <div class="admin-sidebar__logo">
+    <div class="nav__logo-icon" style="width:32px;height:32px;font-size:14px">IF</div>
+    <div><div class="admin-sidebar__logo-text">ImmoFrance</div><div class="admin-sidebar__logo-badge">Admin</div></div>
+  </div>
+  <nav class="admin-sidebar__nav">
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Tableau de bord</p>
+      <a href="/admin/dashboard.html" class="admin-nav-link" id="nav-dash"><span class="admin-nav-link__icon">📊</span>Dashboard</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Biens immobiliers</p>
+      <a href="/admin/logements.html" class="admin-nav-link" id="nav-log"><span class="admin-nav-link__icon">🏠</span>Logements</a>
+      <a href="/admin/colocations.html" class="admin-nav-link" id="nav-col"><span class="admin-nav-link__icon">🤝</span>Colocations</a>
+      <a href="/admin/chambres.html" class="admin-nav-link" id="nav-ch"><span class="admin-nav-link__icon">🚪</span>Chambres</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Locataires</p>
+      <a href="/admin/utilisateurs.html" class="admin-nav-link" id="nav-usr"><span class="admin-nav-link__icon">👥</span>Utilisateurs</a>
+      <a href="/admin/dossiers.html" class="admin-nav-link" id="nav-dos"><span class="admin-nav-link__icon">📋</span>Dossiers <span class="admin-nav-link__badge admin-nav-link__badge--warning" id="dossier-badge" style="display:none">0</span></a>
+      <a href="/admin/reservations.html" class="admin-nav-link" id="nav-res"><span class="admin-nav-link__icon">📅</span>Réservations</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Finances</p>
+      <a href="/admin/paiements.html" class="admin-nav-link" id="nav-pay"><span class="admin-nav-link__icon">💳</span>Paiements</a>
+      <a href="/admin/contrats.html" class="admin-nav-link" id="nav-cnt"><span class="admin-nav-link__icon">📜</span>Contrats</a>
+    </div>
+    <div class="admin-nav-section"><p class="admin-nav-section__title">Site public</p>
+      <a href="/index.html" class="admin-nav-link" target="_blank"><span class="admin-nav-link__icon">🌐</span>Voir le site</a>
+    </div>
+  </nav>
+  <div class="admin-sidebar__footer">
+    <div class="admin-sidebar__user">
+      <div class="admin-sidebar__avatar" id="admin-avatar">A</div>
+      <div><div class="admin-sidebar__user-name" id="admin-name">Administrateur</div><div class="admin-sidebar__user-role">Super Admin</div></div>
+    </div>
+    <button onclick="Auth.logout()" class="admin-nav-link" style="width:100%;text-align:left;margin-top:8px">
+      <span class="admin-nav-link__icon">🚪</span>Déconnexion
+    </button>
+  </div>
+</aside>
+    <div class="admin-main">
+      
+<div class="admin-topbar">
+  <div><h1 class="admin-topbar__title">📅 Gestion des réservations</h1><p class="admin-topbar__subtitle">Toutes les réservations de visites</p></div>
+</div>
+<div class="admin-table-wrap">
+  <div class="admin-table-header">
+    <div class="admin-search-input"><span class="admin-search-icon">🔍</span><input type="text" class="form-control" placeholder="Rechercher..."></div>
+    <select class="form-control form-select" style="width:auto"><option>Tous les statuts</option><option>En attente</option><option>Confirmée</option><option>Annulée</option></select>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead><tr><th>Locataire</th><th>Logement</th><th>Date visite</th><th>Acompte</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="reservations-admin-tbody"><tr><td colspan="6" style="text-align:center;padding:48px"><div class="spinner" style="margin:0 auto 12px"></div></td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const res = await API.Reservations.getAll({ limit:20 });
+  const tbody = document.getElementById('reservations-admin-tbody');
+  const items = res.data?.items || res.data || [];
+  if (!items.length) { tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Aucune réservation.</td></tr>'; return; }
+  tbody.innerHTML = items.map(r => '<tr><td>'+escapeHtml((r.locataire?.prenom||'')+(r.locataire?.nom||''))+'</td><td>'+escapeHtml(r.logement?.titre||'—')+'</td><td>'+(r.dateVisite?formatDateShort(r.dateVisite)+' '+r.heure:'—')+'</td><td>'+formatPrice(r.acompte||0)+'</td><td><span class="badge badge--soon">'+escapeHtml(r.status||'')+'</span></td><td><div class="flex gap-2"><button class="action-btn action-btn--success" onclick="Toast.success('Confirmée')">✅</button><button class="action-btn action-btn--danger" onclick="Toast.info('Annulée')">❌</button></div></td></tr>').join('');
+});
+</script>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.requireAdmin();
+  const user = Auth.getCurrentUser();
+  if (user) {
+    const av = document.getElementById('admin-avatar');
+    const nm = document.getElementById('admin-name');
+    if (av) av.textContent = (user.prenom?.[0] || 'A');
+    if (nm) nm.textContent = (user.prenom || '') + ' ' + (user.nom || '');
+  }
+  const link = document.getElementById('nav-res');
+  if (link) link.classList.add('active');
+});
+</script>
+</body>
+</html>

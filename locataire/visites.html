@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes visites — ImmoFrance</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar__user"><div class="sidebar__avatar" id="sidebar-avatar">?</div><div class="sidebar__username" id="sidebar-name">Mon compte</div><div class="sidebar__role">Espace locataire</div></div>
+      <nav class="sidebar__nav">
+        <div class="sidebar__section"><p class="sidebar__section-title">Mon espace</p><a href="/locataire/dashboard.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Tableau de bord</a><a href="/locataire/profil.html" class="sidebar__link"><span class="sidebar__link__icon">👤</span>Mon profil</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Locations</p><a href="/locataire/reservations.html" class="sidebar__link"><span class="sidebar__link__icon">📅</span>Réservations</a><a href="/locataire/visites.html" class="sidebar__link active"><span class="sidebar__link__icon">🏠</span>Visites</a><a href="/locataire/contrats.html" class="sidebar__link"><span class="sidebar__link__icon">📜</span>Contrats</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Dossier</p><a href="/locataire/dossier.html" class="sidebar__link"><span class="sidebar__link__icon">📋</span>Dossier</a><a href="/locataire/documents.html" class="sidebar__link"><span class="sidebar__link__icon">📁</span>Documents</a><a href="/locataire/paiements.html" class="sidebar__link"><span class="sidebar__link__icon">💳</span>Paiements</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Navigation</p><a href="/logements.html" class="sidebar__link"><span class="sidebar__link__icon">🔍</span>Rechercher</a><button onclick="Auth.logout()" class="sidebar__link" style="width:100%;text-align:left"><span class="sidebar__link__icon">🚪</span>Déconnexion</button></div>
+      </nav>
+    </aside>
+    <div class="dashboard-main">
+      <div class="admin-topbar"><div><h1 class="admin-topbar__title">🏠 Mes visites programmées</h1><p class="admin-topbar__subtitle">Calendrier de vos visites physiques</p></div></div>
+      <div class="admin-card" style="margin-bottom:24px">
+        <div class="admin-card__header"><div class="admin-card__title">Visites à venir</div></div>
+        <div class="admin-card__body">
+          <div class="activity-feed">
+            <div class="activity-item"><div class="activity-item__icon" style="background:var(--info-bg);font-size:20px">🏠</div><div class="activity-item__text"><strong>T2 Lyon Confluence</strong><div style="font-size:var(--text-xs);color:var(--text-muted)">Mardi 18 juin 2025 — 14h00 · 12 Rue de la Confluence, Lyon 69002</div></div><div style="flex-shrink:0"><span class="badge badge--available">Confirmée</span></div></div>
+            <div class="activity-item"><div class="activity-item__icon" style="background:var(--warning-bg);font-size:20px">🏠</div><div class="activity-item__text"><strong>Studio Paris 20e</strong><div style="font-size:var(--text-xs);color:var(--text-muted)">Jeudi 20 juin 2025 — 10h00 · 5 Rue des Lilas, Paris 75020</div></div><div style="flex-shrink:0"><span class="badge badge--soon">En attente</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card__header"><div class="admin-card__title">Visites passées</div></div>
+        <div class="admin-card__body"><p class="text-muted" style="text-align:center;padding:24px">Aucune visite passée.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{Auth.requireLocataire();const u=Auth.getCurrentUser();if(u){const av=document.getElementById('sidebar-avatar');const nm=document.getElementById('sidebar-name');if(av)av.textContent=(u.prenom?.[0]||'')+(u.nom?.[0]||'');if(nm)nm.textContent=(u.prenom||'')+' '+(u.nom||'');}})</script>
+</body></html>

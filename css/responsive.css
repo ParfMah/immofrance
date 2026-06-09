@@ -1,0 +1,455 @@
+/* ============================================================
+   RESPONSIVE.CSS — ImmoFrance Premium
+   Mobile-First Media Queries
+   ============================================================ */
+
+/* ── BREAKPOINTS ───────────────────────────────────────────── */
+/* xs: < 480px   (mobile portrait) */
+/* sm: ≥ 480px   (mobile landscape) */
+/* md: ≥ 768px   (tablet) */
+/* lg: ≥ 1024px  (desktop small) */
+/* xl: ≥ 1280px  (desktop) */
+/* 2xl: ≥ 1536px (desktop wide) */
+
+/* ── MOBILE BASE (xs: < 768px) ─────────────────────────────── */
+@media (max-width: 767px) {
+
+  /* Navigation */
+  .nav__links,
+  .nav__actions .btn--outline,
+  .nav__logo-secondary {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__actions .btn--gold {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+    padding: var(--space-12) 0;
+    align-items: flex-end;
+  }
+
+  .hero__title {
+    font-size: 2.25rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__stats {
+    gap: var(--space-5);
+  }
+
+  .hero__stat-value {
+    font-size: var(--text-2xl);
+  }
+
+  /* Search bar */
+  .search-bar {
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  .search-bar__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .search-bar__tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .search-bar__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Grids */
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid--properties,
+  .grid--properties-sm {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section */
+  .section {
+    padding: var(--space-12) 0;
+  }
+
+  .section--lg {
+    padding: var(--space-16) 0;
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer__legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  /* Trust bar */
+  .trust-bar__inner {
+    gap: var(--space-4);
+  }
+
+  .trust-badge {
+    font-size: var(--text-xs);
+  }
+
+  /* Section header */
+  .section-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .section-header__subtitle {
+    font-size: var(--text-base);
+  }
+
+  /* Modals */
+  .modal {
+    max-height: 80vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  /* Dashboard sidebar */
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+  }
+
+  /* Property detail */
+  .property-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-detail__sticky {
+    position: relative;
+    top: 0;
+  }
+
+  /* Booking steps */
+  .booking-steps {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .booking-step__connector {
+    display: none;
+  }
+
+  /* Cookie banner */
+  .cookie-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cookie-banner__actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Tables */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Admin */
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-header {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* Photo grid */
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid__main {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 16/9;
+  }
+
+  /* Process steps */
+  .process-steps {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .process-step__connector {
+    display: none;
+  }
+
+  /* Form cols */
+  .form-row--2,
+  .form-row--3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Page header */
+  .page-header__content {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-6);
+  }
+
+  .page-header__actions {
+    justify-content: center;
+  }
+}
+
+/* ── TABLET (768px - 1023px) ───────────────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  /* Navigation */
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  /* Grid */
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--properties {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Search bar */
+  .search-bar__row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .search-bar__row .btn {
+    grid-column: 1 / -1;
+  }
+
+  /* Property detail */
+  .property-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Admin stats */
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── DESKTOP (≥ 1024px) ────────────────────────────────────── */
+@media (min-width: 1024px) {
+
+  /* Navigation */
+  .nav__links {
+    display: flex;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  /* Grid */
+  .grid--properties {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Property detail */
+  .property-detail__grid {
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-10);
+  }
+
+  .property-detail__sticky {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    height: fit-content;
+  }
+
+  /* Dashboard */
+  .dashboard-layout {
+    display: flex;
+    gap: 0;
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    min-height: 100%;
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+  }
+
+  .dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-8);
+  }
+}
+
+/* ── WIDE (≥ 1280px) ───────────────────────────────────────── */
+@media (min-width: 1280px) {
+
+  .grid--properties {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .search-bar__row {
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+  }
+
+  /* Show full logo */
+  .nav__logo-secondary {
+    display: block;
+  }
+}
+
+/* ── EXTRA WIDE (≥ 1536px) ─────────────────────────────────── */
+@media (min-width: 1536px) {
+
+  .grid--properties {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── PRINT ─────────────────────────────────────────────────── */
+@media print {
+  .header,
+  .footer,
+  .back-to-top,
+  .cookie-banner,
+  .nav__toggle,
+  .btn--gold,
+  .sidebar {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+  }
+
+  .page-content {
+    padding-top: 0;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+}
+
+/* ── HOVER / FINE POINTER ──────────────────────────────────── */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card:hover .card__image img {
+    transform: none;
+  }
+
+  .btn--primary:hover,
+  .btn--gold:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ── REDUCED MOTION ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── DARK MODE SUPPORT (future-ready) ──────────────────────── */
+@media (prefers-color-scheme: dark) {
+  /* Intentionally not implementing auto dark mode
+     to maintain brand consistency */
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Louer un logement — ImmoFrance</title>
+  <meta name="description" content="Déposez votre dossier locataire et signez votre contrat électroniquement en ligne.">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <section class="page-header">
+    <div class="container"><div class="page-header__left">
+      <div class="page-header__tag">📝 Location directe</div>
+      <h1 class="page-header__title">Louer en ligne</h1>
+      <p class="page-header__subtitle">Déposez votre dossier complet, signez électroniquement et emménagez rapidement.</p>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="stepper" id="louer-stepper">
+        <div class="stepper__step active"><div class="stepper__dot">1</div><div class="stepper__label">Compte</div></div>
+        <div class="stepper__step"><div class="stepper__dot">2</div><div class="stepper__label">Profil</div></div>
+        <div class="stepper__step"><div class="stepper__dot">3</div><div class="stepper__label">Dossier</div></div>
+        <div class="stepper__step"><div class="stepper__dot">4</div><div class="stepper__label">Contrat</div></div>
+        <div class="stepper__step"><div class="stepper__dot">5</div><div class="stepper__label">Paiement</div></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div data-step-panel="0" class="form-section">
+        <div class="form-section__title">👤 Votre compte</div>
+        <div id="louer-auth">
+          <p style="color:var(--text-secondary);margin-bottom:20px">Connexion ou création de compte obligatoire pour louer un logement.</p>
+          <div class="flex gap-3"><a href="/connexion.html" class="btn btn--primary btn--lg">Se connecter</a><a href="/inscription.html" class="btn btn--outline btn--lg">Créer un compte</a></div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div data-step-panel="1" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">👤 Profil locataire</div>
+          <div class="form-row--2">
+            <div class="form-group"><label class="form-label">Situation professionnelle</label><select class="form-control form-select"><option>Salarié CDI</option><option>Salarié CDD</option><option>Indépendant</option><option>Étudiant</option><option>Retraité</option></select></div>
+            <div class="form-group"><label class="form-label">Revenus nets mensuels (€)</label><input type="number" class="form-control" placeholder="2 500"></div>
+            <div class="form-group"><label class="form-label">Employeur / Entreprise</label><input type="text" class="form-control" placeholder="Nom de l'entreprise"></div>
+            <div class="form-group"><label class="form-label">Ancienneté</label><input type="text" class="form-control" placeholder="Ex: 3 ans"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Commentaire (optionnel)</label><textarea class="form-control form-textarea" placeholder="Présentez-vous en quelques mots..."></textarea></div>
+          <button class="btn btn--primary btn--lg" onclick="louerStep(2)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div data-step-panel="2" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">📁 Dossier complet</div>
+          <div class="dossier-progress"><div class="dossier-progress__header"><span style="font-weight:600">Progression du dossier</span><span id="dossier-pct" style="color:var(--accent-dark);font-weight:700">0%</span></div><div class="dossier-progress__bar"><div class="dossier-progress__fill" style="width:0%"></div></div><p class="dossier-progress__label">0 / 4 documents fournis</p></div>
+          <div class="doc-list" style="margin-top:20px">
+            <div class="doc-item required"><div class="doc-item__icon">🪪</div><div class="doc-item__info"><div class="doc-item__name">Pièce d'identité <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">CNI recto/verso ou passeport valide</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" accept=".pdf,.jpg,.png" style="display:none" onchange="docAdded(this)"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">💰</div><div class="doc-item__info"><div class="doc-item__name">Bulletins de salaire <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">3 derniers bulletins ou bilans</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" accept=".pdf" multiple style="display:none" onchange="docAdded(this)"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">🏠</div><div class="doc-item__info"><div class="doc-item__name">Justificatif domicile <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">3 quittances ou attestation hébergement</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" accept=".pdf,.jpg,.png" multiple style="display:none" onchange="docAdded(this)"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">📊</div><div class="doc-item__info"><div class="doc-item__name">Avis d'imposition <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">Dernier avis d'imposition</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" accept=".pdf" style="display:none" onchange="docAdded(this)"></label></div>
+          </div>
+          <button class="btn btn--primary btn--lg" style="margin-top:24px" onclick="louerStep(3)">Soumettre le dossier →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div data-step-panel="3" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">📜 Signature du contrat</div>
+          <div class="alert alert--info" style="margin-bottom:20px">ℹ️ Votre dossier a été validé. Lisez et signez votre contrat de bail électronique ci-dessous.</div>
+          <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;height:240px;overflow-y:auto;margin-bottom:20px;font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7">
+            <h3 style="margin-bottom:12px;color:var(--text-primary)">CONTRAT DE BAIL — LOGEMENT NU / MEUBLÉ</h3>
+            <p>Entre les soussignés :<br><strong>IMMOFRANCE SAS</strong>, agence immobilière professionnelle, ci-après dénommée "le Bailleur"...</p>
+            <p style="margin-top:12px">Le présent contrat est soumis aux dispositions de la loi n° 89-462 du 6 juillet 1989 tendant à améliorer les rapports locatifs...</p>
+            <p style="margin-top:12px"><em>[Contenu complet du contrat de bail fourni par l'agence selon le logement sélectionné]</em></p>
+          </div>
+          <label class="form-check" style="margin-bottom:20px"><input type="checkbox" id="contrat-lu"><span class="form-check-label">J'ai lu et j'accepte les termes du contrat de bail</span></label>
+          <div class="form-group"><label class="form-label">Signature électronique (saisir votre nom complet)</label><input type="text" class="form-control" placeholder="Jean Dupont" id="signature-field"></div>
+          <button class="btn btn--gold btn--full btn--lg" onclick="signContrat()">✍️ Signer électroniquement le contrat</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div data-step-panel="4" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">💳 Paiement final</div>
+          <div class="payment-summary" style="margin-bottom:24px">
+            <div class="payment-summary__row"><span>Dépôt de garantie</span><span id="final-dg">—</span></div>
+            <div class="payment-summary__row"><span>Frais d'agence</span><span id="final-fa">—</span></div>
+            <div class="payment-summary__row"><strong>Total à régler</strong><strong id="final-total">—</strong></div>
+          </div>
+          <div class="payment-methods">
+            <div class="payment-method selected" onclick="selectPayment2(this,'carte')">
+              <div class="payment-method__icon">💳</div><div class="payment-method__label">Carte bancaire</div><div class="payment-method__desc">Visa, Mastercard, CB</div>
+            </div>
+            <div class="payment-method" onclick="selectPayment2(this,'virement')">
+              <div class="payment-method__icon">🏦</div><div class="payment-method__label">Virement bancaire</div><div class="payment-method__desc">RIB fourni</div>
+            </div>
+          </div>
+          <button class="btn btn--gold btn--full btn--lg" style="margin-top:24px" onclick="finalizeRental()">🔒 Finaliser la location</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+let louerStepper;
+let docsAdded = 0;
+document.addEventListener('DOMContentLoaded', () => {
+  louerStepper = new StepperController(document.getElementById('louer-stepper'));
+  louerStepper.goTo(0);
+  if (Auth.isLoggedIn()) {
+    document.getElementById('louer-auth').innerHTML = '<div class="alert alert--success">✅ Connecté. Complétez votre profil locataire.</div><button class="btn btn--primary btn--lg" style="margin-top:16px" onclick="louerStep(1)">Continuer →</button>';
+  }
+});
+function louerStep(n) { louerStepper.goTo(n); }
+function docAdded(input) {
+  if (input.files.length) {
+    const item = input.closest('.doc-item');
+    item.classList.add('uploaded');
+    item.querySelector('.btn').textContent = '✓ Ajouté';
+    docsAdded++;
+    const pct = Math.min(100, Math.round((docsAdded/4)*100));
+    document.querySelector('.dossier-progress__fill').style.width = pct+'%';
+    document.getElementById('dossier-pct').textContent = pct+'%';
+    document.querySelector('.dossier-progress__label').textContent = `${docsAdded} / 4 documents fournis`;
+  }
+}
+function signContrat() {
+  if (!document.getElementById('contrat-lu').checked) { Toast.warning('Veuillez cocher la case d\'acceptation.'); return; }
+  if (!document.getElementById('signature-field').value.trim()) { Toast.warning('Veuillez saisir votre signature.'); return; }
+  Toast.success('Contrat signé électroniquement !');
+  louerStep(4);
+}
+function selectPayment2(el, type) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function finalizeRental() {
+  Toast.success('Location finalisée ! Bienvenue chez vous. 🎉');
+  setTimeout(() => window.location.href = '/locataire/dashboard.html', 2000);
+}
+</script>
+</body></html>

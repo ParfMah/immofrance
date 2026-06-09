@@ -1,0 +1,12 @@
+# ImmoFrance - robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /locataire/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://www.immofrance.fr/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1

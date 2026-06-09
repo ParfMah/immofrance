@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver une visite — ImmoFrance</title>
+  <meta name="description" content="Réservez une visite de votre logement en ligne. Choisissez votre créneau et validez votre acompte sécurisé.">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header__left">
+        <div class="page-header__tag">📅 Réservation</div>
+        <h1 class="page-header__title">Réserver une visite</h1>
+        <p class="page-header__subtitle">Réservez votre créneau de visite en 4 étapes simples et sécurisées.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <!-- Stepper -->
+      <div class="stepper" id="reservation-stepper">
+        <div class="stepper__step active"><div class="stepper__dot">1</div><div class="stepper__label">Compte</div></div>
+        <div class="stepper__step"><div class="stepper__dot">2</div><div class="stepper__label">Dossier</div></div>
+        <div class="stepper__step"><div class="stepper__dot">3</div><div class="stepper__label">Paiement</div></div>
+        <div class="stepper__step"><div class="stepper__dot">4</div><div class="stepper__label">Créneau</div></div>
+      </div>
+
+      <!-- Step 1: Auth -->
+      <div data-step-panel="0" class="form-section">
+        <div class="form-section__title">👤 Votre compte</div>
+        <div id="auth-check">
+          <p style="color:var(--text-secondary);margin-bottom:20px">Pour réserver une visite, vous devez être connecté à votre compte ImmoFrance.</p>
+          <div class="flex gap-3">
+            <a href="/connexion.html" class="btn btn--primary btn--lg">Se connecter</a>
+            <a href="/inscription.html" class="btn btn--outline btn--lg">Créer un compte</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Dossier -->
+      <div data-step-panel="1" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">📋 Dossier locataire</div>
+          <p style="color:var(--text-secondary);margin-bottom:20px">Déposez votre dossier locataire. Il sera examiné par notre équipe sous 24h ouvrées.</p>
+          <div class="doc-list" id="dossier-docs">
+            <div class="doc-item required"><div class="doc-item__icon">🪪</div><div class="doc-item__info"><div class="doc-item__name">Pièce d'identité <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">CNI recto/verso ou passeport</div></div><label class="btn btn--outline btn--sm">Ajouter<input type="file" accept=".pdf,.jpg,.png" style="display:none"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">💰</div><div class="doc-item__info"><div class="doc-item__name">3 derniers bulletins de salaire <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">ou 3 derniers bilans si indépendant</div></div><label class="btn btn--outline btn--sm">Ajouter<input type="file" accept=".pdf" multiple style="display:none"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">🏠</div><div class="doc-item__info"><div class="doc-item__name">Justificatif de domicile <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">3 quittances de loyer ou attestation d'hébergement</div></div><label class="btn btn--outline btn--sm">Ajouter<input type="file" accept=".pdf,.jpg,.png" multiple style="display:none"></label></div>
+            <div class="doc-item required"><div class="doc-item__icon">📊</div><div class="doc-item__info"><div class="doc-item__name">Avis d'imposition <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">Dernier avis d'imposition</div></div><label class="btn btn--outline btn--sm">Ajouter<input type="file" accept=".pdf" style="display:none"></label></div>
+          </div>
+          <button class="btn btn--primary btn--lg" style="margin-top:24px" onclick="goToStep(2)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment -->
+      <div data-step-panel="2" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">💳 Paiement de l'acompte</div>
+          <div class="alert alert--info" style="margin-bottom:24px">
+            ℹ️ Un acompte de 50% du dépôt de garantie est requis pour valider votre réservation.
+          </div>
+          <div class="payment-summary" style="margin-bottom:24px">
+            <div class="payment-summary__row"><span>Acompte (50% dépôt de garantie)</span><span id="acompte-amount">—</span></div>
+            <div class="payment-summary__row"><span>Frais de dossier</span><span>Offerts</span></div>
+            <div class="payment-summary__row"><strong>Total à payer maintenant</strong><strong id="total-amount">—</strong></div>
+          </div>
+          <h3 style="font-size:var(--text-base);font-weight:700;margin-bottom:16px">Choisir un moyen de paiement</h3>
+          <div class="payment-methods">
+            <div class="payment-method selected" onclick="selectPayment(this,'carte')">
+              <div class="payment-method__icon">💳</div>
+              <div class="payment-method__label">Carte bancaire</div>
+              <div class="payment-method__desc">Visa, Mastercard, CB</div>
+            </div>
+            <div class="payment-method" onclick="selectPayment(this,'virement')">
+              <div class="payment-method__icon">🏦</div>
+              <div class="payment-method__label">Virement bancaire</div>
+              <div class="payment-method__desc">RIB fourni</div>
+            </div>
+          </div>
+          <div id="card-payment" style="margin-top:20px">
+            <div id="stripe-element" style="padding:14px;border:1.5px solid var(--border);border-radius:var(--radius-md);background:var(--bg-secondary)">
+              <p style="color:var(--text-muted);font-size:var(--text-sm);text-align:center">🔒 Formulaire de paiement sécurisé Stripe</p>
+              <div class="form-row--2" style="margin-top:12px">
+                <div class="form-group"><label class="form-label">Numéro de carte</label><input class="form-control" placeholder="1234 5678 9012 3456"></div>
+                <div class="form-group"><label class="form-label">Titulaire</label><input class="form-control" placeholder="Nom sur la carte"></div>
+                <div class="form-group"><label class="form-label">Expiration</label><input class="form-control" placeholder="MM/AA"></div>
+                <div class="form-group"><label class="form-label">CVC</label><input class="form-control" placeholder="123"></div>
+              </div>
+            </div>
+          </div>
+          <div id="virement-payment" class="hidden" style="margin-top:20px">
+            <div class="rib-card">
+              <div class="rib-card__bank">ImmoFrance — Compte professionnel</div>
+              <div class="rib-card__title">RIB de virement</div>
+              <div class="rib-card__row"><span class="rib-card__label">IBAN</span><span class="rib-card__value">FR76 3000 4000 0500 0000 0000 000</span><span class="rib-card__copy" onclick="copyToClipboard('FR7630004000050000000000000')">📋</span></div>
+              <div class="rib-card__row"><span class="rib-card__label">BIC</span><span class="rib-card__value">BNPAFRPP</span></div>
+              <div class="rib-card__row"><span class="rib-card__label">Titulaire</span><span class="rib-card__value">IMMOFRANCE SAS</span></div>
+              <div class="rib-card__row"><span class="rib-card__label">Motif obligatoire</span><span class="rib-card__value" id="virement-ref">REF-XXXX</span></div>
+            </div>
+            <div class="alert alert--warning" style="margin-top:16px">⚠️ Mentionnez impérativement la référence ci-dessus comme motif de virement. Confirmation sous 2-3 jours ouvrés.</div>
+          </div>
+          <button class="btn btn--gold btn--full btn--lg" style="margin-top:24px" onclick="processPayment()">🔒 Valider le paiement</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Slot selection -->
+      <div data-step-panel="3" class="hidden">
+        <div class="form-section">
+          <div class="form-section__title">📅 Choisir votre créneau de visite</div>
+          <div class="alert alert--info" style="margin-bottom:20px">ℹ️ La visite doit être programmée au minimum 48h après validation du paiement.</div>
+          <div id="visit-slots">
+            <div class="visit-date-group">
+              <div class="visit-date-title">📅 Semaine du 16 juin 2025</div>
+              <div class="visit-slots">
+                <div class="visit-slot" onclick="selectSlot(this)">Lun 16 — 10h00</div>
+                <div class="visit-slot" onclick="selectSlot(this)">Lun 16 — 14h00</div>
+                <div class="visit-slot full">Mar 17 — 10h00</div>
+                <div class="visit-slot" onclick="selectSlot(this)">Mer 18 — 11h00</div>
+                <div class="visit-slot" onclick="selectSlot(this)">Jeu 19 — 15h00</div>
+                <div class="visit-slot" onclick="selectSlot(this)">Ven 20 — 09h00</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn--gold btn--full btn--lg" style="margin-top:24px" onclick="confirmReservation()">✅ Confirmer ma réservation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+let currentStep = 0;
+let stepperCtrl;
+document.addEventListener('DOMContentLoaded', () => {
+  stepperCtrl = new StepperController(document.getElementById('reservation-stepper'));
+  stepperCtrl.goTo(0);
+  if (Auth.isLoggedIn()) {
+    document.getElementById('auth-check').innerHTML = '<div class="alert alert--success">✅ Vous êtes connecté. Cliquez sur Continuer pour déposer votre dossier.</div><button class="btn btn--primary btn--lg" style="margin-top:16px" onclick="goToStep(1)">Continuer →</button>';
+  }
+});
+function goToStep(n) { currentStep = n; stepperCtrl.goTo(n); }
+function selectPayment(el, type) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('card-payment').classList.toggle('hidden', type !== 'carte');
+  document.getElementById('virement-payment').classList.toggle('hidden', type !== 'virement');
+}
+function selectSlot(el) {
+  document.querySelectorAll('.visit-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function processPayment() { Toast.success('Paiement validé ! Choisissez votre créneau.'); goToStep(3); }
+function confirmReservation() {
+  const selected = document.querySelector('.visit-slot.selected');
+  if (!selected) { Toast.warning('Veuillez sélectionner un créneau.'); return; }
+  Toast.success('Réservation confirmée ! Vous allez recevoir un email de confirmation.');
+  setTimeout(() => { window.location.href = '/locataire/dashboard.html'; }, 2000);
+}
+</script>
+</body></html>

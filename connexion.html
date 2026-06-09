@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — ImmoFrance</title>
+  <meta name="description" content="Connectez-vous à votre espace ImmoFrance pour gérer vos réservations, contrats et documents.">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content" style="min-height:calc(100vh - 72px);background:var(--bg-secondary);display:flex;align-items:center;padding:48px 0">
+  <div class="container" style="max-width:480px">
+    <div class="card" style="padding:40px;border-radius:var(--radius-2xl);box-shadow:var(--shadow-xl)">
+      <div style="text-align:center;margin-bottom:32px">
+        <a href="/index.html" class="nav__logo" style="justify-content:center;margin-bottom:24px">
+          <div class="nav__logo-icon">IF</div>
+          <div class="nav__logo-text"><span class="nav__logo-primary">ImmoFrance</span></div>
+        </a>
+        <h1 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;margin-bottom:8px">Bienvenue</h1>
+        <p style="color:var(--text-muted);font-size:var(--text-sm)">Connectez-vous à votre espace personnel</p>
+      </div>
+
+      <div class="alert alert--danger" id="login-error" style="display:none;margin-bottom:20px" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Adresse email <span>*</span></label>
+          <input type="email" id="email" name="email" class="form-control form-control--lg" placeholder="votre@email.fr" autocomplete="email" required>
+          <div class="form-error" style="display:none"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Mot de passe <span>*</span></label>
+          <div style="position:relative">
+            <input type="password" id="password" name="password" class="form-control form-control--lg" placeholder="Votre mot de passe" autocomplete="current-password" required>
+            <button type="button" data-toggle-password style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;opacity:0.5">👁️</button>
+          </div>
+          <div class="form-error" style="display:none"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <label class="form-check">
+            <input type="checkbox" name="remember"><span class="form-check-label">Se souvenir de moi</span>
+          </label>
+          <a href="#forgot-password" style="font-size:var(--text-sm);color:var(--accent-dark);font-weight:600" onclick="showForgotPassword()">Mot de passe oublié ?</a>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Se connecter</button>
+      </form>
+
+      <div class="divider--or">ou</div>
+
+      <div style="text-align:center">
+        <p style="font-size:var(--text-sm);color:var(--text-muted)">Pas encore de compte ?</p>
+        <a href="/inscription.html" class="btn btn--gold btn--full btn--lg" style="margin-top:12px">Créer mon compte gratuitement</a>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:16px;font-size:var(--text-xs);color:var(--text-muted)">
+      En vous connectant, vous acceptez nos <a href="/conditions-generales.html" style="color:var(--accent-dark)">CGU</a> et notre <a href="/politique-confidentialite.html" style="color:var(--accent-dark)">Politique de confidentialité</a>.
+    </p>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+function showForgotPassword() {
+  const email = prompt('Entrez votre adresse email pour réinitialiser votre mot de passe :');
+  if (email && Validate.email(email)) {
+    Auth.forgotPassword(email).then(r => {
+      if (r.success) Toast.success('Email de réinitialisation envoyé !');
+      else Toast.error(r.message);
+    });
+  } else if (email) {
+    Toast.warning('Adresse email invalide.');
+  }
+}
+// Wire up error display
+document.addEventListener('DOMContentLoaded', () => {
+  const errEl = document.getElementById('login-error');
+  const originalShow = Toast.error.bind(Toast);
+  // The auth.js initLoginForm handles the form submission
+  // Map form-error-global to our alert box
+  const form = document.getElementById('login-form');
+  if (form) {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'form-error-global';
+    placeholder.style.display = 'none';
+    form.prepend(placeholder);
+    // Observer
+    const obs = new MutationObserver(() => {
+      if (placeholder.textContent) {
+        errEl.textContent = placeholder.textContent;
+        errEl.style.display = 'flex';
+      }
+    });
+    obs.observe(placeholder, {childList:true, characterData:true, subtree:true});
+  }
+});
+</script>
+</body></html>

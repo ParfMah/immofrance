@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logements à louer en France — ImmoFrance</title>
+  <meta name="description" content="Catalogue de logements à louer en France. Studios, T1, T2, T3, T4 dans toutes les régions. Filtres avancés, carte interactive, visite virtuelle.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.immofrance.fr/logements.html">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main class="page-content">
+
+    <section class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <div class="page-header__left">
+            <div class="page-header__tag">🏠 Catalogue logements</div>
+            <h1 class="page-header__title">Logements disponibles en France</h1>
+            <p class="page-header__subtitle">Studios, T1, T2, T3 et T4 dans toutes les régions françaises. Filtrez et trouvez votre logement idéal.</p>
+          </div>
+          <div class="page-header__actions">
+            <a href="/colocations.html" class="btn btn--outline btn--lg" style="color:white;border-color:rgba(255,255,255,0.3)">🤝 Colocations</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--sm">
+      <div class="container">
+        <div class="catalog-layout">
+
+          <!-- SIDEBAR FILTERS -->
+          <aside class="filter-sidebar" aria-label="Filtres de recherche">
+            <div class="filter-sidebar__header">
+              <h2 class="filter-sidebar__title">🔍 Filtres</h2>
+              <button class="filter-sidebar__reset" onclick="Search.resetFilters()">Réinitialiser</button>
+            </div>
+
+            <!-- Location -->
+            <div class="filter-group">
+              <div class="filter-group__title">📍 Localisation</div>
+              <div class="filter-group__content">
+                <div class="form-group">
+                  <input type="text" class="form-control" placeholder="Ville, département, région..." data-search-location aria-label="Localisation">
+                </div>
+                <div class="form-group">
+                  <select class="form-control form-select" data-filter-region aria-label="Région">
+                    <option value="">Toutes les régions</option>
+                    <option>Île-de-France</option><option>Auvergne-Rhône-Alpes</option>
+                    <option>Provence-Alpes-Côte d'Azur</option><option>Nouvelle-Aquitaine</option>
+                    <option>Occitanie</option><option>Hauts-de-France</option>
+                    <option>Grand Est</option><option>Bretagne</option>
+                    <option>Normandie</option><option>Pays de la Loire</option>
+                    <option>Centre-Val de Loire</option><option>Bourgogne-Franche-Comté</option>
+                    <option>Corse</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Type de bien -->
+            <div class="filter-group">
+              <div class="filter-group__title">🏠 Type de bien</div>
+              <div class="filter-group__content">
+                <div class="filter-chips" data-multi-select>
+                  <button class="filter-chip" data-filter-bien="studio">Studio</button>
+                  <button class="filter-chip" data-filter-bien="T1">T1</button>
+                  <button class="filter-chip" data-filter-bien="T1 Bis">T1 Bis</button>
+                  <button class="filter-chip" data-filter-bien="T2">T2</button>
+                  <button class="filter-chip" data-filter-bien="T3">T3</button>
+                  <button class="filter-chip" data-filter-bien="T4">T4</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget -->
+            <div class="filter-group">
+              <div class="filter-group__title">💰 Budget mensuel</div>
+              <div class="filter-group__content">
+                <div class="range-inputs">
+                  <div class="range-input-wrapper">
+                    <span class="range-input-prefix">Min</span>
+                    <input type="number" class="form-control" placeholder="300 €" data-min-price min="0" step="50" aria-label="Loyer minimum">
+                  </div>
+                  <div class="range-input-wrapper">
+                    <span class="range-input-prefix">Max</span>
+                    <input type="number" class="form-control" placeholder="3000 €" data-max-price min="0" step="50" aria-label="Loyer maximum">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Surface -->
+            <div class="filter-group">
+              <div class="filter-group__title">📐 Surface</div>
+              <div class="filter-group__content">
+                <div class="range-inputs">
+                  <div class="range-input-wrapper">
+                    <span class="range-input-prefix">Min</span>
+                    <input type="number" class="form-control" placeholder="15 m²" data-min-surface min="0" step="5" aria-label="Surface minimum">
+                  </div>
+                  <div class="range-input-wrapper">
+                    <span class="range-input-prefix">Max</span>
+                    <input type="number" class="form-control" placeholder="200 m²" data-max-surface min="0" step="5" aria-label="Surface maximum">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Disponibilité -->
+            <div class="filter-group">
+              <div class="filter-group__title">📅 Disponibilité</div>
+              <div class="filter-group__content">
+                <label class="form-check" style="margin-bottom:8px">
+                  <input type="radio" name="dispo" value="immediat" data-filter-availability>
+                  <span class="form-check-label">Disponible immédiatement</span>
+                </label>
+                <label class="form-check" style="margin-bottom:8px">
+                  <input type="radio" name="dispo" value="date" data-filter-availability>
+                  <span class="form-check-label">À partir d'une date</span>
+                </label>
+                <input type="date" class="form-control" style="margin-top:8px" data-filter-dispo-date aria-label="Date de disponibilité">
+              </div>
+            </div>
+
+            <!-- Statut -->
+            <div class="filter-group">
+              <div class="filter-group__title">🔄 Statut</div>
+              <div class="filter-group__content">
+                <div class="filter-chips">
+                  <button class="filter-chip active" data-filter-status="disponible">Disponible</button>
+                  <button class="filter-chip" data-filter-status="bientot">Bientôt dispo</button>
+                  <button class="filter-chip" data-filter-status="reserve">Réservé</button>
+                  <button class="filter-chip" data-filter-status="loue">Loué</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Équipements -->
+            <div class="filter-group">
+              <div class="filter-group__title">✨ Équipements</div>
+              <div class="filter-group__content">
+                <div class="filter-chips" data-multi-select>
+                  <button class="filter-chip" data-filter-amenity="meuble">🛋 Meublé</button>
+                  <button class="filter-chip" data-filter-amenity="parking">🚗 Parking</button>
+                  <button class="filter-chip" data-filter-amenity="terrasse">🌿 Terrasse</button>
+                  <button class="filter-chip" data-filter-amenity="balcon">🏗 Balcon</button>
+                  <button class="filter-chip" data-filter-amenity="ascenseur">🛗 Ascenseur</button>
+                  <button class="filter-chip" data-filter-amenity="cave">📦 Cave</button>
+                  <button class="filter-chip" data-filter-amenity="fibre">📶 Fibre</button>
+                  <button class="filter-chip" data-filter-amenity="clim">❄️ Clim</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--full" onclick="Search.fetchResults()">
+              🔍 Appliquer les filtres
+            </button>
+          </aside>
+
+          <!-- RESULTS -->
+          <div>
+            <div class="catalog-header">
+              <p class="catalog-count" data-results-count>Chargement...</p>
+              <div class="catalog-sort">
+                <select class="form-control form-select" data-sort-select aria-label="Trier par" style="width:auto;padding-right:36px">
+                  <option value="recent">Plus récent</option>
+                  <option value="ancien">Plus ancien</option>
+                  <option value="prix_asc">Prix croissant</option>
+                  <option value="prix_desc">Prix décroissant</option>
+                  <option value="surface_asc">Surface croissante</option>
+                  <option value="surface_desc">Surface décroissante</option>
+                </select>
+                <div class="catalog-view-toggle">
+                  <button class="catalog-view-btn active" data-view="grid" aria-label="Vue grille">⊞</button>
+                  <button class="catalog-view-btn" data-view="list" aria-label="Vue liste">☰</button>
+                </div>
+              </div>
+            </div>
+
+            <div data-results-container class="grid grid--properties" aria-live="polite" aria-label="Résultats de recherche"></div>
+            <div data-pagination class="pagination" role="navigation" aria-label="Pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

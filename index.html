@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImmoFrance — Location d'appartements et colocations en France</title>
+  <meta name="description" content="Trouvez votre logement ou chambre en colocation partout en France. Studio, T1, T2, T3, T4. Réservation en ligne, visite virtuelle, dossier locataire sécurisé.">
+  <meta name="keywords" content="location appartement France, colocation France, louer appartement, studio location, T2 T3 location, agence immobilière">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.immofrance.fr/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ImmoFrance — Location d'appartements et colocations en France">
+  <meta property="og:description" content="La plateforme immobilière de référence pour trouver votre logement partout en France.">
+  <meta property="og:url" content="https://www.immofrance.fr/">
+  <meta property="og:image" content="/assets/images/og-cover.jpg">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ImmoFrance — Location immobilière en France">
+  <meta name="twitter:description" content="Trouvez votre logement ou colocation partout en France.">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "ImmoFrance",
+    "description": "Plateforme immobilière professionnelle de location d'appartements et colocations en France",
+    "url": "https://www.immofrance.fr",
+    "telephone": "+33-1-00-00-00-00",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "FR"
+    },
+    "areaServed": "France"
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="icon" href="/assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <!-- HEADER injected by layout.js -->
+  <div id="header-placeholder"></div>
+
+  <main class="page-content">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="hero" aria-label="Bienvenue sur ImmoFrance">
+      <div class="hero__bg">
+        <img
+          src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&q=80"
+          alt="Appartement moderne en France"
+          class="hero__bg-img"
+          loading="eager"
+        >
+        <div class="hero__bg-overlay"></div>
+        <div class="hero__bg-pattern"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content animate-on-scroll">
+          <div class="hero__eyebrow">
+            ✨ Plateforme #1 de location immobilière en France
+          </div>
+
+          <h1 class="hero__title">
+            Trouvez votre<br>
+            <em>logement idéal</em><br>
+            en France
+          </h1>
+
+          <p class="hero__subtitle">
+            Studios, T1, T2, T3, T4 et chambres en colocation dans toutes les régions.
+            Visite virtuelle, réservation en ligne et contrat électronique.
+          </p>
+
+          <div class="hero__actions">
+            <a href="/logements.html" class="btn btn--gold btn--xl">
+              🔍 Rechercher un logement
+            </a>
+            <a href="/colocations.html" class="btn btn--outline btn--xl" style="color:white;border-color:rgba(255,255,255,0.4)">
+              🤝 Voir les colocations
+            </a>
+          </div>
+
+          <div class="hero__stats" aria-label="Chiffres clés">
+            <div>
+              <div class="hero__stat-value" data-count="2400" data-suffix="+">0</div>
+              <div class="hero__stat-label">Logements disponibles</div>
+            </div>
+            <div>
+              <div class="hero__stat-value" data-count="96" data-suffix="%">0</div>
+              <div class="hero__stat-label">Clients satisfaits</div>
+            </div>
+            <div>
+              <div class="hero__stat-value" data-count="13" data-suffix="">0</div>
+              <div class="hero__stat-label">Régions couvertes</div>
+            </div>
+            <div>
+              <div class="hero__stat-value" data-count="8" data-suffix="j">0</div>
+              <div class="hero__stat-label">Délai moyen location</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="animate-on-scroll delay-2" style="margin-top:48px;max-width:860px">
+          <form class="search-bar" data-home-search aria-label="Recherche rapide">
+            <div class="search-bar__tabs" role="tablist">
+              <button type="button" class="search-bar__tab active" data-target="logement" role="tab" aria-selected="true">
+                🏠 Appartement
+              </button>
+              <button type="button" class="search-bar__tab" data-target="colocation" role="tab" aria-selected="false">
+                🤝 Colocation
+              </button>
+            </div>
+
+            <div class="search-bar__row">
+              <div class="search-bar__field">
+                <label class="search-bar__label" for="hero-location">Ville ou région</label>
+                <input
+                  type="text"
+                  id="hero-location"
+                  class="form-control form-control--lg"
+                  placeholder="Paris, Lyon, Marseille..."
+                  data-search-location
+                  autocomplete="off"
+                  aria-label="Ville ou région"
+                >
+              </div>
+
+              <div class="search-bar__field">
+                <label class="search-bar__label" for="hero-type">Type de bien</label>
+                <select id="hero-type" class="form-control form-control--lg form-select" data-filter-bien>
+                  <option value="">Tous les types</option>
+                  <option value="studio">Studio</option>
+                  <option value="T1">T1</option>
+                  <option value="T1 Bis">T1 Bis</option>
+                  <option value="T2">T2</option>
+                  <option value="T3">T3</option>
+                  <option value="T4">T4</option>
+                </select>
+              </div>
+
+              <div class="search-bar__field">
+                <label class="search-bar__label" for="hero-budget">Budget max</label>
+                <input
+                  type="number"
+                  id="hero-budget"
+                  class="form-control form-control--lg"
+                  placeholder="1 200 €/mois"
+                  data-max-price
+                  min="0"
+                  step="50"
+                  aria-label="Budget maximum mensuel"
+                >
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--xl" style="padding:16px 28px">
+                🔍 Rechercher
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRUST BAR ─────────────────────────────────────────── -->
+    <div class="trust-bar" aria-label="Garanties">
+      <div class="trust-bar__inner container">
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🔒</div>
+          <span>Paiements sécurisés SSL</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">📜</div>
+          <span>Contrat électronique certifié</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🛡</div>
+          <span>Conformité RGPD</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🏆</div>
+          <span>Carte professionnelle</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">📞</div>
+          <span>Support 6j/7</span>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge__icon">🥽</div>
+          <span>Visites virtuelles 360°</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED PROPERTIES ───────────────────────────────── -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__tag">✨ Sélection premium</div>
+          <h2 class="section-header__title" id="featured-title">
+            Nos logements<br>à la une
+          </h2>
+          <p class="section-header__subtitle">
+            Découvrez notre sélection de logements disponibles immédiatement, triés sur le volet pour leur qualité et leur emplacement.
+          </p>
+        </div>
+
+        <!-- Results injected by JS -->
+        <div id="featured-logements" class="grid grid--properties" aria-live="polite" aria-label="Logements à la une">
+          <!-- Skeletons -->
+          <div class="card"><div class="skeleton" style="height:200px"></div><div style="padding:20px"><div class="skeleton" style="height:12px;width:60%;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:12px"></div><div class="skeleton" style="height:36px"></div></div></div>
+          <div class="card"><div class="skeleton" style="height:200px"></div><div style="padding:20px"><div class="skeleton" style="height:12px;width:60%;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:12px"></div><div class="skeleton" style="height:36px"></div></div></div>
+          <div class="card"><div class="skeleton" style="height:200px"></div><div style="padding:20px"><div class="skeleton" style="height:12px;width:60%;margin-bottom:8px"></div><div class="skeleton" style="height:18px;margin-bottom:12px"></div><div class="skeleton" style="height:36px"></div></div></div>
+        </div>
+
+        <div class="text-center mt-8 animate-on-scroll">
+          <a href="/logements.html" class="btn btn--outline btn--lg">
+            Voir tous les logements →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COLOCATION SECTION ─────────────────────────────────── -->
+    <section class="section section--bg" aria-labelledby="coloc-title">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+          <div class="animate-on-scroll">
+            <div class="section-header__tag" style="text-align:left;display:inline-flex">🤝 Colocation</div>
+            <h2 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.75rem,3vw,2.5rem);color:var(--text-primary);margin:16px 0 20px;line-height:1.2" id="coloc-title">
+              La colocation simplifiée,<br>chambre par chambre
+            </h2>
+            <p style="color:var(--text-secondary);font-size:var(--text-base);line-height:1.7;margin-bottom:24px">
+              Chaque chambre dispose de son propre dossier, de son propre contrat et de ses propres conditions.
+              Réservez uniquement la chambre qui vous convient.
+            </p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+              <li style="display:flex;align-items:center;gap:10px;font-size:var(--text-sm);color:var(--text-secondary)">
+                <span style="width:24px;height:24px;background:var(--success-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">✓</span>
+                Chambre individuelle avec loyer dédié
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:var(--text-sm);color:var(--text-secondary)">
+                <span style="width:24px;height:24px;background:var(--success-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">✓</span>
+                Statut indépendant — votre chambre reste dispo même si une autre est prise
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:var(--text-sm);color:var(--text-secondary)">
+                <span style="width:24px;height:24px;background:var(--success-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">✓</span>
+                Visite virtuelle de toute la colocation
+              </li>
+              <li style="display:flex;align-items:center;gap:10px;font-size:var(--text-sm);color:var(--text-secondary)">
+                <span style="width:24px;height:24px;background:var(--success-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">✓</span>
+                Dossier locataire simplifié et sécurisé
+              </li>
+            </ul>
+            <a href="/colocations.html" class="btn btn--primary btn--lg">
+              Voir les colocations →
+            </a>
+          </div>
+          <div class="animate-on-scroll delay-2" style="position:relative">
+            <img
+              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80"
+              alt="Colocation moderne en France"
+              style="width:100%;border-radius:var(--radius-2xl);box-shadow:var(--shadow-2xl)"
+              loading="lazy"
+            >
+            <div style="position:absolute;bottom:-20px;left:-20px;background:white;border-radius:var(--radius-xl);padding:20px;box-shadow:var(--shadow-xl);border:1px solid var(--border)">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:44px;height:44px;background:var(--accent-bg);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:20px">🏠</div>
+                <div>
+                  <div style="font-size:var(--text-xl);font-weight:800;color:var(--text-primary);font-family:var(--font-display)">840+</div>
+                  <div style="font-size:var(--text-xs);color:var(--text-muted)">Chambres disponibles</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ───────────────────────────────────────── -->
+    <section class="section process-section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__tag">🚀 Simple et rapide</div>
+          <h2 class="section-header__title" id="process-title">Louez en 4 étapes</h2>
+          <p class="section-header__subtitle">
+            Un processus 100% en ligne, sécurisé et transparent pour trouver et louer votre logement.
+          </p>
+        </div>
+
+        <div class="process-steps animate-on-scroll">
+          <div class="process-step">
+            <div class="process-step__connector"></div>
+            <div class="process-step__number">1</div>
+            <h3 class="process-step__title">Recherchez</h3>
+            <p class="process-step__text">Filtrez par ville, budget, surface et équipements pour trouver le logement parfait.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__connector"></div>
+            <div class="process-step__number">2</div>
+            <h3 class="process-step__title">Visitez</h3>
+            <p class="process-step__text">Profitez de visites virtuelles 360° ou réservez un créneau de visite physique.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__connector"></div>
+            <div class="process-step__number">3</div>
+            <h3 class="process-step__title">Déposez votre dossier</h3>
+            <p class="process-step__text">Téléchargez vos documents en toute sécurité. Traitement sous 24h ouvrées.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__connector"></div>
+            <div class="process-step__number">4</div>
+            <h3 class="process-step__title">Signez &amp; emménagez</h3>
+            <p class="process-step__text">Signez votre contrat électroniquement et effectuez le paiement sécurisé.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── REGIONS ────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="regions-title">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__tag">🗺 Couverture nationale</div>
+          <h2 class="section-header__title" id="regions-title">Présents dans toute la France</h2>
+          <p class="section-header__subtitle">
+            De Paris à Marseille, de Lyon à Bordeaux — trouvez votre logement dans toutes les régions.
+          </p>
+        </div>
+
+        <div class="regions-grid animate-on-scroll">
+          <a href="/logements.html?region=Île-de-France" class="region-card">
+            <span class="region-card__icon">🗼</span>
+            <div>
+              <div class="region-card__name">Île-de-France</div>
+              <div class="region-card__count">480+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Auvergne-Rhône-Alpes" class="region-card">
+            <span class="region-card__icon">⛰</span>
+            <div>
+              <div class="region-card__name">Auvergne-Rhône-Alpes</div>
+              <div class="region-card__count">310+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Provence-Alpes-Côte+d'Azur" class="region-card">
+            <span class="region-card__icon">🌊</span>
+            <div>
+              <div class="region-card__name">PACA</div>
+              <div class="region-card__count">275+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Nouvelle-Aquitaine" class="region-card">
+            <span class="region-card__icon">🍷</span>
+            <div>
+              <div class="region-card__name">Nouvelle-Aquitaine</div>
+              <div class="region-card__count">220+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Occitanie" class="region-card">
+            <span class="region-card__icon">☀️</span>
+            <div>
+              <div class="region-card__name">Occitanie</div>
+              <div class="region-card__count">195+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Hauts-de-France" class="region-card">
+            <span class="region-card__icon">🏭</span>
+            <div>
+              <div class="region-card__name">Hauts-de-France</div>
+              <div class="region-card__count">160+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Grand+Est" class="region-card">
+            <span class="region-card__icon">🏰</span>
+            <div>
+              <div class="region-card__name">Grand Est</div>
+              <div class="region-card__count">145+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Bretagne" class="region-card">
+            <span class="region-card__icon">⚓</span>
+            <div>
+              <div class="region-card__name">Bretagne</div>
+              <div class="region-card__count">120+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Normandie" class="region-card">
+            <span class="region-card__icon">🌊</span>
+            <div>
+              <div class="region-card__name">Normandie</div>
+              <div class="region-card__count">115+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Pays+de+la+Loire" class="region-card">
+            <span class="region-card__icon">🌿</span>
+            <div>
+              <div class="region-card__name">Pays de la Loire</div>
+              <div class="region-card__count">140+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Centre-Val+de+Loire" class="region-card">
+            <span class="region-card__icon">🏯</span>
+            <div>
+              <div class="region-card__name">Centre-Val de Loire</div>
+              <div class="region-card__count">95+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Bourgogne-Franche-Comté" class="region-card">
+            <span class="region-card__icon">🍾</span>
+            <div>
+              <div class="region-card__name">Bourgogne-Franche-Comté</div>
+              <div class="region-card__count">85+ biens</div>
+            </div>
+          </a>
+          <a href="/logements.html?region=Corse" class="region-card">
+            <span class="region-card__icon">🏝</span>
+            <div>
+              <div class="region-card__name">Corse</div>
+              <div class="region-card__count">45+ biens</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECURITY ───────────────────────────────────────────── -->
+    <section class="section section--bg" aria-labelledby="security-title">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__tag">🔒 Votre sécurité</div>
+          <h2 class="section-header__title" id="security-title">Votre sécurité est notre priorité</h2>
+          <p class="section-header__subtitle">
+            Toutes vos données personnelles, documents et paiements sont protégés selon les plus hauts standards de sécurité.
+          </p>
+        </div>
+
+        <div class="security-badges animate-on-scroll">
+          <div class="security-badge"><div class="security-badge__icon">🔐</div><div class="security-badge__label">Chiffrement SSL 256 bits</div></div>
+          <div class="security-badge"><div class="security-badge__icon">🛡</div><div class="security-badge__label">Conformité RGPD totale</div></div>
+          <div class="security-badge"><div class="security-badge__icon">💳</div><div class="security-badge__label">Paiements Stripe certifiés PCI DSS</div></div>
+          <div class="security-badge"><div class="security-badge__icon">📋</div><div class="security-badge__label">Contrats électroniques certifiés</div></div>
+          <div class="security-badge"><div class="security-badge__icon">🔑</div><div class="security-badge__label">Authentification JWT sécurisée</div></div>
+          <div class="security-badge"><div class="security-badge__icon">☁️</div><div class="security-badge__label">Hébergement cloud sécurisé</div></div>
+          <div class="security-badge"><div class="security-badge__icon">💾</div><div class="security-badge__label">Sauvegardes quotidiennes</div></div>
+          <div class="security-badge"><div class="security-badge__icon">🔍</div><div class="security-badge__label">Audit de sécurité régulier</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ───────────────────────────────────────── -->
+    <section class="section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__tag">⭐ Avis clients</div>
+          <h2 class="section-header__title" id="testimonials-title">Ce que disent nos locataires</h2>
+        </div>
+
+        <div class="grid grid--3 animate-on-scroll">
+          <div class="testimonial-card">
+            <div class="testimonial-card__rating">★★★★★</div>
+            <p class="testimonial-card__quote">
+              "J'ai trouvé mon appartement en moins d'une semaine. Le dossier en ligne est ultra simple et l'équipe est très réactive. Je recommande vivement !"
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:var(--accent-bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent-dark)">SC</div>
+              <div>
+                <div class="testimonial-card__name">Sophie C.</div>
+                <div class="testimonial-card__location">📍 Lyon, 69</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__rating">★★★★★</div>
+            <p class="testimonial-card__quote">
+              "La visite virtuelle m'a permis de visiter l'appartement depuis mon bureau avant de me déplacer. Gain de temps considérable. Contrat signé en ligne en 10 minutes."
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:var(--info-bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--info)">TM</div>
+              <div>
+                <div class="testimonial-card__name">Thomas M.</div>
+                <div class="testimonial-card__location">📍 Paris 11e, 75</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-card__rating">★★★★★</div>
+            <p class="testimonial-card__quote">
+              "Super plateforme pour la colocation ! J'ai pu réserver ma chambre sans que ça bloque mes colocataires. Tout est transparent et sécurisé."
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:var(--success-bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--success)">AL</div>
+              <div>
+                <div class="testimonial-card__name">Amélie L.</div>
+                <div class="testimonial-card__location">📍 Bordeaux, 33</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA SECTION ────────────────────────────────────────── -->
+    <section style="background:var(--text-primary);padding:80px 0;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(212,175,55,0.08) 1px,transparent 1px);background-size:28px 28px"></div>
+      <div style="position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.1) 0%,transparent 70%)"></div>
+      <div class="container" style="text-align:center;position:relative">
+        <div class="animate-on-scroll">
+          <div class="section-header__tag" style="background:rgba(212,175,55,0.15);border-color:rgba(212,175,55,0.3);color:var(--accent-light)">
+            🏠 Prêt à emménager ?
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,4vw,3rem);font-weight:900;color:white;margin:16px auto 20px;max-width:640px;line-height:1.15">
+            Trouvez votre logement<br>idéal dès aujourd'hui
+          </h2>
+          <p style="color:rgba(255,255,255,0.6);font-size:var(--text-lg);margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto">
+            Plus de 2 400 logements disponibles partout en France. Inscription gratuite, aucun engagement.
+          </p>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+            <a href="/inscription.html" class="btn btn--gold btn--xl">
+              Créer mon compte gratuitement
+            </a>
+            <a href="/logements.html" class="btn btn--outline btn--xl" style="color:white;border-color:rgba(255,255,255,0.3)">
+              Voir les logements
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER injected by layout.js -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+
+  <script>
+    // Load featured properties on homepage
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await API.Logements.getFeatured();
+        const container = document.getElementById('featured-logements');
+        if (!container) return;
+
+        if (res.success && res.data?.items?.length) {
+          container.className = 'grid grid--properties';
+          container.innerHTML = res.data.items.slice(0, 6).map(p =>
+            Search.renderPropertyCard(p)
+          ).join('');
+        } else {
+          // Demo cards if API not available
+          container.innerHTML = `
+            ${[
+              {title:'Studio lumineux — Paris 20e', type:'Studio', surface:28, loyer:890, ville:'Paris', status:'disponible', img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80'},
+              {title:'T2 moderne — Lyon Confluence', type:'T2', surface:48, loyer:1050, ville:'Lyon', status:'disponible', img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80'},
+              {title:'T3 avec terrasse — Bordeaux', type:'T3', surface:72, loyer:1350, ville:'Bordeaux', status:'disponible', img:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80'},
+              {title:'T1 Bis meublé — Marseille', type:'T1 Bis', surface:38, loyer:780, ville:'Marseille', status:'bientot', img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80'},
+              {title:'Studio neuf — Lille Centre', type:'Studio', surface:22, loyer:650, ville:'Lille', status:'disponible', img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80'},
+              {title:'T4 familial — Nantes', type:'T4', surface:95, loyer:1600, ville:'Nantes', status:'reserve', img:'https://images.unsplash.com/photo-1556912173-3bb406ef7e77?w=600&q=80'},
+            ].map((p, i) => `
+              <article class="card property-card animate-on-scroll delay-${i+1}">
+                <div class="card__image">
+                  <a href="/logement-detail.html?id=demo-${i+1}">
+                    <img src="${p.img}" alt="${p.title}" loading="lazy">
+                  </a>
+                  <div class="property-card__badge">
+                    <span class="badge badge--${p.status === 'disponible' ? 'available' : p.status === 'bientot' ? 'soon' : 'reserved'}">
+                      ${p.status === 'disponible' ? '✅ Disponible' : p.status === 'bientot' ? '🕐 Bientôt dispo' : '🔒 Réservé'}
+                    </span>
+                  </div>
+                  <div class="property-card__actions">
+                    <button class="property-card__action-btn" aria-label="Favoris">❤️</button>
+                    <button class="property-card__action-btn" aria-label="Visite virtuelle">🥽</button>
+                  </div>
+                </div>
+                <div class="card__body">
+                  <p class="property-card__type">${p.type} · ${p.surface} m²</p>
+                  <h3 class="property-card__title"><a href="/logement-detail.html?id=demo-${i+1}">${p.title}</a></h3>
+                  <p class="property-card__location"><span>📍</span> ${p.ville}</p>
+                  <div class="property-card__features">
+                    <span class="property-card__feature"><span>📐</span> ${p.surface} m²</span>
+                    <span class="property-card__feature"><span>🏙</span> Centre-ville</span>
+                  </div>
+                  <div class="property-card__price">
+                    <div>
+                      <span class="property-card__price-amount">${p.loyer.toLocaleString('fr-FR')} €</span>
+                      <span class="property-card__price-period">/mois</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <a href="/logement-detail.html?id=demo-${i+1}" class="btn btn--outline btn--sm">Voir le bien</a>
+                  ${p.status === 'disponible' ? `<a href="/reserver.html?id=demo-${i+1}" class="btn btn--gold btn--sm">Réserver</a>` : `<button class="btn btn--ghost btn--sm" disabled>${p.status === 'reserve' ? '🔒 Réservé' : '🕐 Prochainement'}</button>`}
+                </div>
+              </article>
+            `).join('')}
+          `;
+        }
+      } catch(e) {
+        console.log('Featured properties:', e.message);
+      }
+    });
+  </script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

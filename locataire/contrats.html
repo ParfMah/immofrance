@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mes contrats — ImmoFrance</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar__user"><div class="sidebar__avatar" id="sidebar-avatar">?</div><div class="sidebar__username" id="sidebar-name">Mon compte</div><div class="sidebar__role">Espace locataire</div></div>
+      <nav class="sidebar__nav">
+        <div class="sidebar__section"><p class="sidebar__section-title">Mon espace</p><a href="/locataire/dashboard.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Tableau de bord</a><a href="/locataire/profil.html" class="sidebar__link"><span class="sidebar__link__icon">👤</span>Mon profil</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Locations</p><a href="/locataire/reservations.html" class="sidebar__link"><span class="sidebar__link__icon">📅</span>Réservations</a><a href="/locataire/visites.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Visites</a><a href="/locataire/contrats.html" class="sidebar__link active"><span class="sidebar__link__icon">📜</span>Contrats</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Dossier</p><a href="/locataire/dossier.html" class="sidebar__link"><span class="sidebar__link__icon">📋</span>Dossier</a><a href="/locataire/documents.html" class="sidebar__link"><span class="sidebar__link__icon">📁</span>Documents</a><a href="/locataire/paiements.html" class="sidebar__link"><span class="sidebar__link__icon">💳</span>Paiements</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Navigation</p><a href="/logements.html" class="sidebar__link"><span class="sidebar__link__icon">🔍</span>Rechercher</a><button onclick="Auth.logout()" class="sidebar__link" style="width:100%;text-align:left"><span class="sidebar__link__icon">🚪</span>Déconnexion</button></div>
+      </nav>
+    </aside>
+    <div class="dashboard-main">
+      <div class="admin-topbar"><div><h1 class="admin-topbar__title">📜 Mes contrats</h1><p class="admin-topbar__subtitle">Vos baux et contrats signés électroniquement</p></div></div>
+      <div id="contrats-list">
+        <div class="empty-state"><div class="empty-state__icon">📜</div><div class="empty-state__title">Aucun contrat</div><p class="empty-state__text">Vous n'avez pas encore de contrat. Réservez un logement pour démarrer le processus.</p><a href="/logements.html" class="btn btn--gold">Rechercher un logement</a></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>document.addEventListener('DOMContentLoaded',async()=>{Auth.requireLocataire();const u=Auth.getCurrentUser();if(u){const av=document.getElementById('sidebar-avatar');const nm=document.getElementById('sidebar-name');if(av)av.textContent=(u.prenom?.[0]||'')+(u.nom?.[0]||'');if(nm)nm.textContent=(u.prenom||'')+' '+(u.nom||'');}const res=await API.Contrats.getMyContrats();const items=res.data||[];if(items.length){document.getElementById('contrats-list').innerHTML=items.map(c=>'<div class="contract-card" style="margin-bottom:12px"><div class="contract-card__icon">📜</div><div class="contract-card__info"><div class="contract-card__title">'+escapeHtml(c.titre||c.logement?.titre||'Contrat')+'</div><div class="contract-card__meta">Signé le '+formatDateShort(c.dateSignature||c.createdAt)+'</div></div><a href="'+escapeHtml(c.url||'#')+'" class="btn btn--sm btn--outline">📥 Télécharger</a></div>').join('');}});</script>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Colocation — ImmoFrance</title>
+  <meta name="description" content="Détail de la colocation avec gestion chambre par chambre.">
+  <link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div style="background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:12px 0">
+    <div class="container">
+      <nav class="breadcrumb"><div class="breadcrumb__item"><a href="/" class="breadcrumb__link">Accueil</a><span class="breadcrumb__separator">›</span></div><div class="breadcrumb__item"><a href="/colocations.html" class="breadcrumb__link">Colocations</a><span class="breadcrumb__separator">›</span></div><div class="breadcrumb__item"><span class="breadcrumb__current" id="breadcrumb-title">Chargement...</span></div></nav>
+    </div>
+  </div>
+
+  <div class="property-detail" id="coloc-content">
+    <div class="container">
+      <div class="skeleton" style="height:400px;border-radius:var(--radius-xl);margin-bottom:32px"></div>
+      <div class="skeleton" style="height:32px;width:60%;margin-bottom:16px"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox__inner">
+      <button class="lightbox__close">✕</button>
+      <button class="lightbox__nav lightbox__prev">‹</button>
+      <img class="lightbox__img" src="" alt="">
+      <button class="lightbox__nav lightbox__next">›</button>
+      <div class="lightbox__counter"></div>
+      <div class="lightbox__thumbs"></div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script><script src="/js/search.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = getQueryParam('id');
+  if (!id) { window.location.href = '/colocations.html'; return; }
+  const res = await API.Colocations.getById(id);
+  const p = res.success ? res.data : getDemoColoc();
+  renderColoc(p);
+  Lightbox.init();
+});
+
+function getDemoColoc() {
+  return {
+    _id: 'demo-coloc-1', titre: 'Grande colocation meublée — Bordeaux Chartrons',
+    ville: 'Bordeaux', region: 'Nouvelle-Aquitaine', surface: 140, meuble: true,
+    description: 'Belle colocation dans un appartement haussmannien rénové de 140m² dans le quartier des Chartrons. Cuisine commune entièrement équipée, grand salon, 2 salles de bain. Quartier dynamique, proche des transports.',
+    photos: [{url:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80'},{url:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80'},{url:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80'}],
+    visitVirtuelleUrl: '#',
+    chambres: [
+      {_id:'ch1', nom:'Chambre 1', surface:18, loyer:650, charges:60, depotGarantie:1300, fraisAgence:310, status:'disponible', meublee:true, description:'Chambre lumineuse avec vue sur cour'},
+      {_id:'ch2', nom:'Chambre 2', surface:22, loyer:720, charges:60, depotGarantie:1440, fraisAgence:310, status:'reserve', meublee:true, description:'Grande chambre avec placard'},
+      {_id:'ch3', nom:'Chambre 3', surface:20, loyer:680, charges:60, depotGarantie:1360, fraisAgence:310, status:'disponible', meublee:true, description:'Chambre calme côté jardin'},
+    ],
+    equipements: ['Meublée','Wifi fibre','Cuisine équipée','Lave-linge','Lave-vaisselle','Télévision commune','Parking vélo']
+  };
+}
+
+function renderColoc(p) {
+  document.getElementById('page-title').textContent = `${p.titre} — ImmoFrance`;
+  document.getElementById('breadcrumb-title').textContent = p.titre;
+  const content = document.getElementById('coloc-content');
+  content.innerHTML = `<div class="container">
+    <div class="photo-grid animate-on-scroll" style="margin-bottom:40px">
+      ${(p.photos||[]).slice(0,5).map((ph,i)=>`<div class="photo-grid__item ${i===0?'photo-grid__main':''}" data-lightbox data-src="${ph.url}"><img src="${ph.url}" alt="" loading="${i===0?'eager':'lazy'}"><div class="photo-grid__overlay"><div class="photo-grid__overlay-text">🔍</div></div></div>`).join('')}
+    </div>
+    <div style="margin-bottom:32px">
+      <div class="property-detail__meta" style="margin-bottom:12px"><span class="badge badge--colocation">🤝 Colocation</span>${p.meuble?'<span class="badge badge--primary">🛋 Meublée</span>':''}</div>
+      <h1 class="property-detail__title">${escapeHtml(p.titre)}</h1>
+      <p style="color:var(--text-muted);margin-top:8px">📍 ${escapeHtml(p.ville)} — ${escapeHtml(p.region||'')} · ${p.surface}m² · ${(p.chambres||[]).length} chambres</p>
+      ${p.visitVirtuelleUrl?`<div style="margin-top:16px"><a href="${p.visitVirtuelleUrl}" target="_blank" class="virtual-tour-badge"><div class="virtual-tour-badge__pulse"></div>🥽 VISITE VIRTUELLE 360°</a></div>`:''}
+    </div>
+    <div class="property-description animate-on-scroll" style="margin-bottom:40px">
+      <h2 class="property-description__title">📝 Description</h2>
+      <p style="color:var(--text-secondary);line-height:1.7">${escapeHtml(p.description||'')}</p>
+    </div>
+    ${p.equipements?.length?`<div style="margin-bottom:40px" class="animate-on-scroll"><h2 class="property-description__title">✨ Équipements communs</h2><div class="amenities-grid">${p.equipements.map(e=>`<div class="amenity-item"><div class="amenity-item__icon">✓</div>${escapeHtml(e)}</div>`).join('')}</div></div>`:''}
+    <div id="chambres" class="animate-on-scroll">
+      <h2 class="property-description__title" style="margin-bottom:20px">🚪 Chambres disponibles</h2>
+      <div class="grid grid--3">
+        ${(p.chambres||[]).map(ch=>`
+          <div class="room-card ${ch.status}">
+            <div class="room-card__header">
+              <span class="room-card__name">${escapeHtml(ch.nom)}</span>
+              <span class="badge badge--${ch.status==='disponible'?'available':ch.status==='reserve'?'reserved':'rented'}">
+                ${ch.status==='disponible'?'✅ Disponible':ch.status==='reserve'?'🔒 Réservée':'🔑 Louée'}
+              </span>
+            </div>
+            <div class="room-card__body">
+              <div class="room-card__price">${formatPrice(ch.loyer)}<span style="font-size:var(--text-sm);color:var(--text-muted)">/mois</span></div>
+              <div class="room-card__details">
+                <div class="room-card__detail"><div class="room-card__detail-value">${ch.surface}m²</div><div class="room-card__detail-label">Surface</div></div>
+                <div class="room-card__detail"><div class="room-card__detail-value">${formatPrice(ch.depotGarantie)}</div><div class="room-card__detail-label">Dépôt garantie</div></div>
+                <div class="room-card__detail"><div class="room-card__detail-value">${formatPrice(ch.fraisAgence)}</div><div class="room-card__detail-label">Frais agence</div></div>
+              </div>
+              <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:12px">${escapeHtml(ch.description||'')}</p>
+              <div class="room-card__actions">
+                ${ch.status==='disponible'?`
+                  <a href="/reserver.html?colocation=${p._id}&chambre=${ch._id}" class="btn btn--outline btn--sm" style="flex:1">📅 Réserver</a>
+                  <a href="/louer.html?colocation=${p._id}&chambre=${ch._id}" class="btn btn--gold btn--sm" style="flex:1">📝 Louer</a>
+                `:`<button class="btn btn--ghost btn--sm" disabled style="flex:1;opacity:0.5">🔒 ${ch.status==='reserve'?'Réservée':'Louée'}</button>`}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+</script>
+</body></html>

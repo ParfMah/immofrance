@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mon dossier locataire — ImmoFrance</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/css/main.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/responsive.css"></head>
+<body>
+<div id="header-placeholder"></div>
+<main class="page-content">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar__user"><div class="sidebar__avatar" id="sidebar-avatar">?</div><div class="sidebar__username" id="sidebar-name">Mon compte</div><div class="sidebar__role">Espace locataire</div></div>
+      <nav class="sidebar__nav">
+        <div class="sidebar__section"><p class="sidebar__section-title">Mon espace</p><a href="/locataire/dashboard.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Tableau de bord</a><a href="/locataire/profil.html" class="sidebar__link"><span class="sidebar__link__icon">👤</span>Mon profil</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Locations</p><a href="/locataire/reservations.html" class="sidebar__link"><span class="sidebar__link__icon">📅</span>Réservations</a><a href="/locataire/visites.html" class="sidebar__link"><span class="sidebar__link__icon">🏠</span>Visites</a><a href="/locataire/contrats.html" class="sidebar__link"><span class="sidebar__link__icon">📜</span>Contrats</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Dossier</p><a href="/locataire/dossier.html" class="sidebar__link active"><span class="sidebar__link__icon">📋</span>Dossier</a><a href="/locataire/documents.html" class="sidebar__link"><span class="sidebar__link__icon">📁</span>Documents</a><a href="/locataire/paiements.html" class="sidebar__link"><span class="sidebar__link__icon">💳</span>Paiements</a></div>
+        <div class="sidebar__section"><p class="sidebar__section-title">Navigation</p><a href="/logements.html" class="sidebar__link"><span class="sidebar__link__icon">🔍</span>Rechercher</a><button onclick="Auth.logout()" class="sidebar__link" style="width:100%;text-align:left"><span class="sidebar__link__icon">🚪</span>Déconnexion</button></div>
+      </nav>
+    </aside>
+    <div class="dashboard-main">
+      <div class="admin-topbar"><div><h1 class="admin-topbar__title">📋 Mon dossier locataire</h1><p class="admin-topbar__subtitle">Gérez vos informations et documents de location</p></div></div>
+      <div class="dossier-progress" style="margin-bottom:24px">
+        <div class="dossier-progress__header"><span style="font-weight:700">Progression du dossier</span><span id="pct-label" style="color:var(--accent-dark);font-weight:700">25%</span></div>
+        <div class="dossier-progress__bar"><div class="dossier-progress__fill" id="dossier-fill" style="width:25%"></div></div>
+        <p class="dossier-progress__label" id="dossier-label">1 / 4 documents requis fournis</p>
+      </div>
+      <div class="form-section" style="margin-bottom:20px">
+        <div class="form-section__title">💰 Situation professionnelle</div>
+        <div class="form-row--2">
+          <div class="form-group"><label class="form-label">Situation</label><select class="form-control form-select"><option>Salarié CDI</option><option>Salarié CDD</option><option>Indépendant</option><option>Étudiant</option><option>Retraité</option></select></div>
+          <div class="form-group"><label class="form-label">Revenus nets mensuels (€)</label><input type="number" class="form-control" placeholder="2 500"></div>
+          <div class="form-group"><label class="form-label">Employeur</label><input type="text" class="form-control" placeholder="Société XYZ"></div>
+          <div class="form-group"><label class="form-label">Ancienneté</label><input type="text" class="form-control" placeholder="Ex: 3 ans"></div>
+        </div>
+        <button class="btn btn--primary" onclick="Toast.success('Informations sauvegardées !')">Sauvegarder</button>
+      </div>
+      <div class="form-section">
+        <div class="form-section__title">📁 Documents requis</div>
+        <div class="doc-list">
+          <div class="doc-item uploaded"><div class="doc-item__icon">🪪</div><div class="doc-item__info"><div class="doc-item__name">Pièce d'identité</div><div class="doc-item__desc">CNI ajoutée le 5 juin 2025</div></div><div class="doc-item__status"><span class="badge badge--available">✓ Fourni</span></div></div>
+          <div class="doc-item required"><div class="doc-item__icon">💰</div><div class="doc-item__info"><div class="doc-item__name">Bulletins de salaire <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">3 derniers bulletins</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" style="display:none" onchange="docAdded(this)"></label></div>
+          <div class="doc-item required"><div class="doc-item__icon">🏠</div><div class="doc-item__info"><div class="doc-item__name">Justificatif domicile <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">3 quittances ou attestation</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" style="display:none" onchange="docAdded(this)"></label></div>
+          <div class="doc-item required"><div class="doc-item__icon">📊</div><div class="doc-item__info"><div class="doc-item__name">Avis d'imposition <span style="color:var(--danger)">*</span></div><div class="doc-item__desc">Dernier avis fiscal</div></div><label class="btn btn--outline btn--sm" style="cursor:pointer">Ajouter<input type="file" style="display:none" onchange="docAdded(this)"></label></div>
+        </div>
+      </div>
+      <div class="alert alert--info" style="margin-top:20px">ℹ️ Statut dossier : <strong>Incomplet</strong>. Fournissez tous les documents pour soumettre votre candidature.</div>
+    </div>
+  </div>
+</main>
+<div id="footer-placeholder"></div>
+<script src="/js/layout.js"></script><script src="/js/auth.js"></script><script src="/js/api.js"></script><script src="/js/main.js"></script>
+<script>
+let cnt=1;
+document.addEventListener('DOMContentLoaded',()=>{Auth.requireLocataire();const u=Auth.getCurrentUser();if(u){const av=document.getElementById('sidebar-avatar');const nm=document.getElementById('sidebar-name');if(av)av.textContent=(u.prenom?.[0]||'')+(u.nom?.[0]||'');if(nm)nm.textContent=(u.prenom||'')+' '+(u.nom||'');}});
+function docAdded(input){if(!input.files.length)return;const item=input.closest('.doc-item');item.classList.add('uploaded');item.classList.remove('required');item.querySelector('.btn').innerHTML='<span class="badge badge--available">✓ Fourni</span>';cnt++;const pct=Math.round((cnt/4)*100);document.getElementById('dossier-fill').style.width=pct+'%';document.getElementById('pct-label').textContent=pct+'%';document.getElementById('dossier-label').textContent=cnt+' / 4 documents requis fournis';Toast.success('Document ajouté !');}
+</script>
+</body></html>
